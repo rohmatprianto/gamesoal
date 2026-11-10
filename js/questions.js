@@ -78,7 +78,7 @@ function buildSubjects() {
       id: "grup-pancasila",
       ico: "🦅",
       nm: "Pancasila",
-      ds: "Simbol, sila, aturan, dan hidup rukun",
+      ds: "Garuda Pancasila, hobi, ciri fisik dan non fisik",
       warna: "purple",
       sub: [
         {
@@ -88,6 +88,14 @@ function buildSubjects() {
           ds: "Simbol, sila, aturan, dan hidup rukun",
           bank: SOAL_PANCASILA,
           materi: MATERI_PANCASILA
+        },
+        {
+          id: "pancasila2",
+          ico: "🎨",
+          nm: "Hobi dan Ciri Fisik/Non Fisik",
+          ds: "Hobi, waktu senggang, menghargai teman, ciri fisik dan non fisik",
+          bank: SOAL_PANCASILA2,
+          materi: MATERI_PANCASILA2
         }
       ]
     },
