@@ -118,15 +118,17 @@ function buildSubjects() {
           id: "pai-azan",
           ico: "📢",
           nm: "Azan",
-          ds: "Panggilan salat, lafaz azan, dan ikamah",
-          bank: []
+          ds: "Azan, jawaban azan, doa setelah azan, muazin, dan ikamah",
+          bank: SOAL_PAI_AZAN,
+          materi: MATERI_PAI_AZAN
         },
         {
           id: "pai-salat",
           ico: "🤲",
           nm: "Salat Fardu",
-          ds: "Salat lima waktu, rakaat, dan waktu salat",
-          bank: []
+          ds: "Syarat salat, lima waktu, rakaat, niat, gerakan, dan bacaan salat",
+          bank: SOAL_PAI_SALAT,
+          materi: MATERI_PAI_SALAT
         }
       ]
     }

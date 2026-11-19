@@ -703,3 +703,9 @@ body{
 .plain.word{font-family:var(--font);font-size:18px;font-weight:800;color:var(--ink)}
 .groups.one-row{display:grid;justify-content:center}
 .groups.one-row .grp{min-width:0;max-width:none}
+
+/* lafal Arab: font Amiri, kanan-ke-kiri, sedikit lebih besar */
+.ar{font-family:"Amiri","Traditional Arabic","Scheherazade New",serif;direction:rtl;unicode-bidi:isolate;
+  display:inline-block;font-size:1.45em;line-height:1.7;font-weight:700}
+#q-text .ar{display:block;font-size:1.7em;margin:4px 0 6px;text-align:center}
+.opt .ar,.mcard .ar{font-size:1.5em;line-height:1.5}
