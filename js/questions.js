@@ -103,7 +103,7 @@ function buildSubjects() {
       id: "grup-pai",
       ico: "🕌",
       nm: "Agama Islam",
-      ds: "Asmaulhusna, zikir, dan akhlak mulia",
+      ds: "Asmaulhusna, azan, dan salat fardu",
       warna: "orange",
       sub: [
         {
@@ -113,6 +113,20 @@ function buildSubjects() {
           ds: "Asmaulhusna, zikir, dan akhlak mulia",
           bank: SOAL_PAI,
           materi: MATERI_PAI
+        },
+        {
+          id: "pai-azan",
+          ico: "📢",
+          nm: "Azan",
+          ds: "Panggilan salat, lafaz azan, dan ikamah",
+          bank: []
+        },
+        {
+          id: "pai-salat",
+          ico: "🤲",
+          nm: "Salat Fardu",
+          ds: "Salat lima waktu, rakaat, dan waktu salat",
+          bank: []
         }
       ]
     }
