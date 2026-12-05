@@ -103,9 +103,17 @@ function buildSubjects() {
       id: "grup-pai",
       ico: "🕌",
       nm: "Agama Islam",
-      ds: "Asmaulhusna, azan, dan salat fardu",
+      ds: "Surah An-Nās, asmaulhusna, azan, dan salat fardu",
       warna: "orange",
       sub: [
+        {
+          id: "pai-annas",
+          ico: "📗",
+          nm: "Surah An-Nās",
+          ds: "Lafal, arti, kandungan, huruf hijaiah, dan makhraj huruf",
+          bank: SOAL_PAI_ANNAS,
+          materi: MATERI_PAI_ANNAS
+        },
         {
           id: "pai",
           ico: "🕌",
