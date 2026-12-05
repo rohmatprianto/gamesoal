@@ -464,7 +464,8 @@ function renderQuestion() {
   S.answer = null;
   S.locked = false;
 
-  $("#q-tag").textContent = q.tag;
+  // ujian menampilkan bentuk soalnya, misalnya "B. PG Kompleks · Azan"
+  $("#q-tag").textContent = S.exam ? `${bentukSoal(q).label} · ${q.tag}` : q.tag;
   $("#q-count").textContent = `${S.solved + 1}/${TOTAL}`;
   $("#q-text").innerHTML = q.text;
   $("#progress-fill").style.width = (S.solved / TOTAL) * 100 + "%";
@@ -479,6 +480,7 @@ function renderQuestion() {
   else if (q.type === "mcq") renderMcq(stage, q);
   else if (q.type === "mcqm") renderMcqm(stage, q);
   else if (q.type === "text") renderText(stage, q);
+  else if (q.type === "essay") renderEssay(stage, q);
   else if (q.type === "compare") renderCompare(stage, q);
   else if (q.type === "order") renderOrder(stage, q);
   else if (q.type === "match") renderMatch(stage, q);
@@ -707,11 +709,13 @@ function refreshFillState() {
 function renderMcq(stage, q) {
   // bank soal menulis jawaban benar di urutan pertama, jadi tampilannya diacak;
   // data-i tetap menyimpan indeks asli supaya q.answer tidak berubah
-  const opts = shuffle(q.options.map((_, i) => i)).map((i) =>
-    `<button class="opt" data-i="${i}">${q.options[i]}</button>`).join("");
+  // pada ujian pilihan diberi huruf A, B, C, D seperti lembar soal
+  const opts = shuffle(q.options.map((_, i) => i)).map((i, k) => S.exam
+    ? `<button class="opt lettered" data-i="${i}"><span class="opt-letter">${"ABCDE"[k]}</span><span>${q.options[i]}</span></button>`
+    : `<button class="opt" data-i="${i}">${q.options[i]}</button>`).join("");
   stage.innerHTML = `
     ${renderVisual(q.visual)}
-    <div class="opts ${q.grid ? "grid2" : ""}">${opts}</div>
+    <div class="opts ${q.grid && !S.exam ? "grid2" : ""}">${opts}</div>
     ${renderHint(q)}`;
 
   $$("#q-stage .opt").forEach((b) => b.addEventListener("click", () => {
@@ -762,6 +766,33 @@ function renderText(stage, q) {
     $("#btn-check").disabled = !isi;
   });
   setTimeout(() => input.focus(), 50);
+}
+
+/* ---------- tipe: essay (jawaban dengan kalimat sendiri) ----------
+   Dinilai dari kata kunci. q.kunci berisi kelompok kata; satu
+   kelompok terpenuhi bila salah satu katanya ada di jawaban.
+   Jawaban benar bila kelompok yang terpenuhi >= q.min (bawaan:
+   semua kelompok). Setelah dijawab, contoh jawaban ditampilkan. */
+function renderEssay(stage, q) {
+  stage.innerHTML = `
+    ${renderVisual(q.visual)}
+    <textarea class="text-ans essay-ans" id="text-ans" rows="4" maxlength="300"
+              spellcheck="false" placeholder="Tulis jawabanmu dengan kalimatmu sendiri"></textarea>
+    ${renderHint(q)}`;
+
+  const input = $("#text-ans");
+  input.addEventListener("input", () => {
+    const isi = input.value.trim();
+    S.answer = isi || null;
+    $("#btn-check").disabled = !isi;
+  });
+  setTimeout(() => input.focus(), 50);
+}
+
+function essayOk(q, jawaban) {
+  const isi = normAns(jawaban);
+  const cocok = q.kunci.filter((grup) => grup.some((k) => isi.includes(normAns(k)))).length;
+  return cocok >= (q.min || q.kunci.length);
 }
 
 /* Jawaban isian dibandingkan tanpa membedakan huruf besar-kecil,
@@ -1069,6 +1100,13 @@ function checkAnswer() {
     if (!ok) input.value = `${S.answer} → ${q.answers[0]}`;
   }
 
+  if (q.type === "essay") {
+    ok = essayOk(q, S.answer);
+    const input = $("#text-ans");
+    input.disabled = true;
+    input.classList.add(ok ? "ok" : "no");
+  }
+
   // ujian: tanpa nyawa dan tanpa pengulangan soal, tetapi tetap diberi penjelasan
   if (S.exam) return examRecord(ok);
 
@@ -1366,12 +1404,46 @@ function openExam(subj) {
   S.subject = subj;
   $("#mascot-exam").innerHTML = mascotSVG("happy");
   $("#exam-title").textContent = `${subj.ico} ${subj.nm}`;
+  const kom = subj.ujian.komposisi;
+  const rincian = kom
+    ? BENTUK.filter((b) => kom[b.id]).map((b) =>
+        `<span class="chip">${b.label}: ${kom[b.id]} soal</span>`).join("")
+    : "";
   $("#exam-info").innerHTML = `
     <span class="chip">📝 ${subj.ujian.soal} soal acak</span>
     <span class="chip">⏳ Tanpa batas waktu</span>
-    <span class="chip">💯 Nilai maksimal 100</span>`;
+    <span class="chip">💯 Nilai maksimal 100</span>
+    ${rincian}`;
   renderExamHistory("#exam-history");
   show("screen-exam");
+}
+
+/* Bentuk soal ujian, sesuai urutan lembar soal: A. PG, B. PG
+   Kompleks, C. Isian, D. Essay. Isian mencakup isian kata dan angka. */
+const BENTUK = [
+  { id: "pg", label: "A. Pilihan Ganda", types: ["mcq"] },
+  { id: "pgk", label: "B. PG Kompleks", types: ["mcqm"] },
+  { id: "isian", label: "C. Isian", types: ["text", "fill"] },
+  { id: "essay", label: "D. Essay", types: ["essay"] }
+];
+
+function bentukSoal(q) {
+  return BENTUK.find((b) => b.types.includes(q.type)) || { id: "lain", label: "Soal" };
+}
+
+/* Menyusun soal ujian. Bila ujian punya "komposisi", jumlah tiap
+   bentuk soal dipenuhi lalu disusun per bagian (PG dulu, essay
+   terakhir); di dalam tiap bentuk, setiap bab tetap kebagian soal. */
+function pickExam(bank, ujian) {
+  if (!ujian.komposisi) return pickSession(bank, ujian.soal);
+  const urutan = [];
+  BENTUK.forEach((b) => {
+    const n = ujian.komposisi[b.id] || 0;
+    if (!n) return;
+    const kelompok = bank.filter((q) => b.types.includes(q.type));
+    pickSession(kelompok, n).forEach((i) => urutan.push(bank.indexOf(kelompok[i])));
+  });
+  return urutan;
 }
 
 function startExam(subj) {
@@ -1381,7 +1453,7 @@ function startExam(subj) {
   S.subject = subj || S.subject;
   S.exam = true;
   BANK = S.subject.bank;
-  S.queue = pickSession(BANK, S.subject.ujian.soal);
+  S.queue = pickExam(BANK, S.subject.ujian);
   TOTAL = S.queue.length;
   S.solved = 0;
   S.hearts = 1;             // ujian tidak memakai nyawa
@@ -1399,7 +1471,7 @@ function answerText(q, ans) {
   if (q.type === "mcq") return q.options[ans];
   if (q.type === "mcqm") return ans.map((i) => q.options[i]).join(" · ");
   if (q.type === "fill") return ans.join(" ");
-  if (q.type === "text") return escapeHtml(ans);
+  if (q.type === "text" || q.type === "essay") return escapeHtml(ans);
   if (q.type === "order") return ans.join(" → ");
   return "—";
 }
@@ -1409,6 +1481,7 @@ function correctText(q) {
   if (q.type === "mcqm") return q.answers.map((i) => q.options[i]).join(" · ");
   if (q.type === "fill") return q.layout.filter((p) => p.t === "slot").map((p) => p.ans).join(" ");
   if (q.type === "text") return escapeHtml(q.answers[0]);
+  if (q.type === "essay") return escapeHtml(q.model);
   if (q.type === "order") return (q.answer || []).join(" → ");
   return "";
 }
@@ -1423,19 +1496,22 @@ function examRecord(ok) {
   $("#progress-fill").style.width = (S.solved / TOTAL) * 100 + "%";
 
   const jelas = q.explain ? `<span class="fb-exp">💡 ${escapeHtml(q.explain)}</span>` : "";
+  const essay = q.type === "essay";
   if (ok) {
     Sfx.correct();
     Confetti.burst(innerWidth / 2, innerHeight * 0.72, 26, { power: 9, spread: 2.2 });
     if (navigator.vibrate) navigator.vibrate(30);
     const puji = ["Benar! 🎉", "Hebat, jawabanmu tepat!", "Betul sekali! 🌟", "Pintar!"];
-    showFeedback(true, puji[Math.floor(Math.random() * puji.length)], "",
-      `<span class="fb-line">Jawabanmu <b>${given}</b> sudah benar.</span>${jelas}`);
+    showFeedback(true, puji[Math.floor(Math.random() * puji.length)], "", essay
+      ? `<span class="fb-line">Jawabanmu sudah memuat inti jawaban yang benar.</span>
+         <span class="fb-line">Contoh jawaban lengkap: <b class="fb-key">${correctText(q)}</b></span>${jelas}`
+      : `<span class="fb-line">Jawabanmu <b>${given}</b> sudah benar.</span>${jelas}`);
   } else {
     Sfx.wrong();
     failShake();
     showFeedback(false, "Jawabanmu belum tepat", "",
       `<span class="fb-line">Jawabanmu: <b>${given}</b></span>
-       <span class="fb-line">Jawaban yang benar: <b class="fb-key">${correctText(q)}</b></span>${jelas}`);
+       <span class="fb-line">${essay ? "Contoh jawaban yang benar" : "Jawaban yang benar"}: <b class="fb-key">${correctText(q)}</b></span>${jelas}`);
   }
 }
 
@@ -1951,6 +2027,8 @@ function init() {
   // dukungan papan ketik untuk yang bermain di laptop
   document.addEventListener("keydown", (e) => {
     if (!$("#screen-quiz").classList.contains("active")) return;
+    // di kotak essay, Enter dipakai untuk pindah baris, bukan mengirim jawaban
+    if (e.target && e.target.tagName === "TEXTAREA" && !$("#feedback").classList.contains("show")) return;
     if (e.key === "Enter") {
       if ($("#feedback").classList.contains("show")) $("#btn-next").click();
       else if (!$("#btn-check").disabled) $("#btn-check").click();

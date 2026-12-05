@@ -155,13 +155,14 @@ function buildSubjects() {
           materi: MATERI_PAI_NUH
         },
         {
-          // ujian: tanpa tingkat dan waktu, 40 soal acak, nilai maksimal 100
+          // ujian: tanpa tingkat dan waktu, 40 soal acak, nilai maksimal 100.
+          // Susunan bentuk soal mengikuti kisi-kisi ASAS PAI kelas 2.
           id: "pai-asas1",
           ico: "🏆",
           nm: "Ujian ASAS I",
-          ds: "Ujian akhir semester dari semua bab Agama Islam",
+          ds: "Sesuai kisi-kisi ASAS: PG, PG kompleks, isian, dan essay",
           warna: "asas",
-          ujian: { soal: 40 },
+          ujian: { soal: 40, komposisi: { pg: 24, pgk: 6, isian: 5, essay: 5 } },
           bank: SOAL_PAI_ASAS,
           materi: MATERI_PAI_ASAS
         }
