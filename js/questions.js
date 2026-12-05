@@ -153,6 +153,17 @@ function buildSubjects() {
           ds: "Kisah Nabi Nuh, kapal, banjir besar, dan sikap teladannya",
           bank: SOAL_PAI_NUH,
           materi: MATERI_PAI_NUH
+        },
+        {
+          // ujian: tanpa tingkat dan waktu, 40 soal acak, nilai maksimal 100
+          id: "pai-asas1",
+          ico: "🏆",
+          nm: "Ujian ASAS I",
+          ds: "Ujian akhir semester dari semua bab Agama Islam",
+          warna: "asas",
+          ujian: { soal: 40 },
+          bank: SOAL_PAI_ASAS,
+          materi: MATERI_PAI_ASAS
         }
       ]
     }

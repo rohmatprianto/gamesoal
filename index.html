@@ -74,6 +74,39 @@
   </main>
 </section>
 
+<!-- ============ PEMBUKA UJIAN (ASAS) ============ -->
+<section id="screen-exam" class="screen">
+  <header class="topbar simple">
+    <button class="icon-btn" id="btn-exam-back" aria-label="Kembali">&#10005;</button>
+    <h2 class="topbar-title" id="exam-title">Ujian</h2>
+  </header>
+  <main class="level-wrap exam-wrap">
+    <div id="mascot-exam"></div>
+    <p class="level-sub">Kerjakan dengan teliti, ya! Soal diacak setiap kali mulai.</p>
+    <div class="chip-row" id="exam-info"></div>
+    <button class="btn btn-exam btn-big" id="btn-exam-start">🏆 MULAI UJIAN</button>
+    <div class="leaderboard" id="exam-history"></div>
+  </main>
+</section>
+
+<!-- ============ HASIL UJIAN (ASAS) ============ -->
+<section id="screen-exam-done" class="screen">
+  <div class="done-wrap exam-done">
+    <div id="mascot-exam-done"></div>
+    <h1 class="done-title">Hasil Ujian</h1>
+    <div class="exam-score-box">
+      <div class="exam-score-label">NILAI</div>
+      <div class="exam-score" id="exam-score">0</div>
+    </div>
+    <p class="exam-sub" id="exam-sub"></p>
+    <p class="exam-msg" id="exam-msg"></p>
+    <div class="leaderboard" id="exam-history-done"></div>
+    <div class="exam-review" id="exam-review"></div>
+    <button class="btn btn-exam btn-big" id="btn-exam-again">🔁 COBA LAGI</button>
+    <button class="btn btn-ghost" id="btn-exam-home">Kembali ke Menu</button>
+  </div>
+</section>
+
 <!-- ============ PAPAN PERINGKAT ============ -->
 <section id="screen-rank" class="screen">
   <header class="topbar simple">
@@ -210,6 +243,7 @@
 <script src="js/questions-pai-azan.js"></script>
 <script src="js/questions-pai-salat.js"></script>
 <script src="js/questions-pai-nuh.js"></script>
+<script src="js/questions-pai-asas.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -469,7 +469,7 @@ function renderQuestion() {
   $("#q-text").innerHTML = q.text;
   $("#progress-fill").style.width = (S.solved / TOTAL) * 100 + "%";
   $("#btn-check").disabled = true;
-  $("#btn-check").textContent = "PERIKSA";
+  $("#btn-check").textContent = S.exam ? "JAWAB" : "PERIKSA";
   $("#feedback").className = "feedback";
 
   const stage = $("#q-stage");
@@ -477,12 +477,15 @@ function renderQuestion() {
 
   if (q.type === "fill") renderFill(stage, q);
   else if (q.type === "mcq") renderMcq(stage, q);
+  else if (q.type === "mcqm") renderMcqm(stage, q);
+  else if (q.type === "text") renderText(stage, q);
   else if (q.type === "compare") renderCompare(stage, q);
   else if (q.type === "order") renderOrder(stage, q);
   else if (q.type === "match") renderMatch(stage, q);
   else if (q.type === "group") renderGroup(stage, q);
 
-  startTimer();
+  // ujian tidak memakai batas waktu
+  if (!S.exam) startTimer();
 }
 
 /* ------------------------------------------------------------
@@ -719,6 +722,53 @@ function renderMcq(stage, q) {
     S.answer = +b.dataset.i;
     $("#btn-check").disabled = false;
   }));
+}
+
+/* ---------- tipe: mcqm (pilihan ganda kompleks) ----------
+   Jawaban benar bisa lebih dari satu; q.answers berisi semua
+   indeksnya. Anak mengetuk untuk memilih dan mengetuk lagi
+   untuk membatalkan pilihan. */
+function renderMcqm(stage, q) {
+  const opts = shuffle(q.options.map((_, i) => i)).map((i) =>
+    `<button class="opt multi" data-i="${i}"><span class="tick"></span><span>${q.options[i]}</span></button>`).join("");
+  stage.innerHTML = `
+    ${renderVisual(q.visual)}
+    <div class="multi-note">☑️ Jawaban benar bisa lebih dari satu</div>
+    <div class="opts ${q.grid ? "grid2" : ""}">${opts}</div>
+    ${renderHint(q)}`;
+
+  $$("#q-stage .opt").forEach((b) => b.addEventListener("click", () => {
+    if (S.locked) return;
+    Sfx.tap();
+    b.classList.toggle("sel");
+    const dipilih = $$("#q-stage .opt.sel").map((x) => +x.dataset.i);
+    S.answer = dipilih.length ? dipilih : null;
+    $("#btn-check").disabled = !dipilih.length;
+  }));
+}
+
+/* ---------- tipe: text (isian singkat berupa kata) ---------- */
+function renderText(stage, q) {
+  stage.innerHTML = `
+    ${renderVisual(q.visual)}
+    <input class="text-ans" id="text-ans" type="text" autocomplete="off" autocapitalize="off"
+           spellcheck="false" maxlength="40" placeholder="Ketik jawabanmu di sini">
+    ${renderHint(q)}`;
+
+  const input = $("#text-ans");
+  input.addEventListener("input", () => {
+    const isi = input.value.trim();
+    S.answer = isi || null;
+    $("#btn-check").disabled = !isi;
+  });
+  setTimeout(() => input.focus(), 50);
+}
+
+/* Jawaban isian dibandingkan tanpa membedakan huruf besar-kecil,
+   spasi, tanda baca, dan tanda panjang (ā, ḥ, ẓ, dan sejenisnya). */
+function normAns(s) {
+  return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 /* ---------- tipe: compare ---------- */
@@ -998,6 +1048,30 @@ function checkAnswer() {
     ok = S.answer.done && S.answer.errors <= 1;
   }
 
+  if (q.type === "mcqm") {
+    const benar = q.answers;
+    ok = S.answer.length === benar.length && S.answer.every((i) => benar.includes(i));
+    $$("#q-stage .opt").forEach((b) => {
+      const i = +b.dataset.i;
+      const dipilih = b.classList.contains("sel");
+      b.classList.remove("sel");
+      if (benar.includes(i)) b.classList.add("ok");
+      else if (dipilih) b.classList.add("no");
+      else b.classList.add("dim");
+    });
+  }
+
+  if (q.type === "text") {
+    ok = q.answers.some((a) => normAns(a) === normAns(S.answer));
+    const input = $("#text-ans");
+    input.disabled = true;
+    input.classList.add(ok ? "ok" : "no");
+    if (!ok) input.value = `${S.answer} → ${q.answers[0]}`;
+  }
+
+  // ujian: jawaban dicatat tanpa diberi tahu benar-salahnya
+  if (S.exam) return examRecord(ok);
+
   ok ? onCorrect() : onWrong();
 }
 
@@ -1107,6 +1181,8 @@ function startGame(subj, difficulty = S.difficulty) {
   Confetti.clear();
   S.subject = subj || S.subject || SUBJECTS[0];
   S.difficulty = difficulty;
+  S.exam = false;
+  $("#screen-quiz").classList.remove("exam");
   BANK = S.subject.bank;
   S.queue = pickSessionForDifficulty(BANK, S.difficulty);
   TOTAL = S.queue.length;
@@ -1127,6 +1203,7 @@ function startGame(subj, difficulty = S.difficulty) {
 function nextQuestion() {
   stopTimer();
   $("#feedback").className = "feedback";
+  if (S.exam && !S.queue.length) return finishExam();
   if (S.hearts <= 0) return finish(false);
   if (!S.queue.length) return finish(true);
   S.qIndex = S.queue.shift();
@@ -1148,6 +1225,7 @@ function finish(won) {
 }
 
 function completeSession(name) {
+  if (S.exam) return completeExam(name);
   const { won, acc, stars, xp, combo } = S.result;
   const scores = getLeaderboard();
   scores.push({ name, xp, acc, difficulty: S.difficulty, at: Date.now() });
@@ -1225,6 +1303,169 @@ function renderLeaderboard(target = "#leaderboard") {
 }
 
 /* ------------------------------------------------------------
+   UJIAN (ASAS)
+   Sub-pelajaran yang punya kunci "ujian" dimainkan sebagai ujian:
+   - tanpa tingkat, tanpa nyawa, dan tanpa batas waktu
+   - sejumlah ujian.soal soal diundi dari bank setiap kali mulai
+   - benar-salahnya tidak ditampilkan saat mengerjakan
+   - di akhir: nilai (maksimal 100), daftar riwayat sesi dari
+     sesi pertama sampai terakhir, dan pembahasan setiap soal
+   ------------------------------------------------------------ */
+const isExam = (s) => !!(s && s.ujian);
+
+function examKey(subjectId) {
+  return `pb_ujian_${subjectId || S.subject.id}`;
+}
+
+function getExamHistory(subjectId) {
+  try {
+    const list = JSON.parse(localStorage.getItem(examKey(subjectId)) || "[]");
+    return Array.isArray(list) ? list : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function lastPlayerName() {
+  try { return localStorage.getItem("pb_last_name") || ""; } catch (_) { return ""; }
+}
+
+/* Riwayat ditulis berurutan dari sesi pertama. Panah menunjukkan
+   apakah nilai naik atau turun dibanding sesi sebelumnya, dan
+   piala menandai nilai terbaik. */
+function examHistoryRows(list, highlightAt) {
+  if (!list.length) return '<p class="rank-empty">Belum ada sesi. Ayo kerjakan ujian pertamamu!</p>';
+  const best = Math.max(...list.map((h) => h.nilai));
+  const awal = Math.max(0, list.length - 30);
+  return list.slice(awal).map((h, k) => {
+    const i = awal + k;
+    const prev = list[i - 1];
+    const tren = !prev ? "" : h.nilai > prev.nilai ? '<em class="up">▲</em>'
+      : h.nilai < prev.nilai ? '<em class="down">▼</em>' : '<em class="same">=</em>';
+    return `<div class="exam-row ${h.at === highlightAt ? "now" : ""}">
+      <span class="exam-sesi">Sesi ${i + 1}</span>
+      <span class="exam-name">${escapeHtml(h.name)}<small>${h.benar}/${h.total} benar</small></span>
+      <span class="exam-nilai">${h.nilai === best ? "🏆 " : ""}${h.nilai}${tren}</span>
+    </div>`;
+  }).join("");
+}
+
+function renderExamHistory(target, highlightAt) {
+  const list = getExamHistory();
+  $(target).innerHTML = `<h2>📋 Riwayat Nilai ${escapeHtml(S.subject.nm)}</h2>
+    <div class="exam-list">${examHistoryRows(list, highlightAt)}</div>`;
+}
+
+function openExam(subj) {
+  S.subject = subj;
+  $("#mascot-exam").innerHTML = mascotSVG("happy");
+  $("#exam-title").textContent = `${subj.ico} ${subj.nm}`;
+  $("#exam-info").innerHTML = `
+    <span class="chip">📝 ${subj.ujian.soal} soal acak</span>
+    <span class="chip">⏳ Tanpa batas waktu</span>
+    <span class="chip">💯 Nilai maksimal 100</span>`;
+  renderExamHistory("#exam-history");
+  show("screen-exam");
+}
+
+function startExam(subj) {
+  stopTimer();
+  Sfx.init();
+  Confetti.clear();
+  S.subject = subj || S.subject;
+  S.exam = true;
+  BANK = S.subject.bank;
+  S.queue = pickSession(BANK, S.subject.ujian.soal);
+  TOTAL = S.queue.length;
+  S.solved = 0;
+  S.hearts = 1;             // ujian tidak memakai nyawa
+  S.examLog = [];
+  S.retried = {};
+  S.salah = [];
+  $("#screen-quiz").classList.add("exam");
+  show("screen-quiz");
+  nextQuestion();
+}
+
+/* jawaban anak dan jawaban benar, ditulis sebagai teks untuk pembahasan */
+function answerText(q, ans) {
+  if (ans === null || ans === undefined) return "—";
+  if (q.type === "mcq") return q.options[ans];
+  if (q.type === "mcqm") return ans.map((i) => q.options[i]).join(" · ");
+  if (q.type === "fill") return ans.join(" ");
+  if (q.type === "text") return escapeHtml(ans);
+  if (q.type === "order") return ans.join(" → ");
+  return "—";
+}
+
+function correctText(q) {
+  if (q.type === "mcq") return q.options[q.answer];
+  if (q.type === "mcqm") return q.answers.map((i) => q.options[i]).join(" · ");
+  if (q.type === "fill") return q.layout.filter((p) => p.t === "slot").map((p) => p.ans).join(" ");
+  if (q.type === "text") return escapeHtml(q.answers[0]);
+  if (q.type === "order") return (q.answer || []).join(" → ");
+  return "";
+}
+
+function examRecord(ok) {
+  S.examLog.push({ q: S.q, ok, given: answerText(S.q, S.answer) });
+  S.solved++;
+  Sfx.tap();
+  nextQuestion();
+}
+
+function finishExam() {
+  stopTimer();
+  const benar = S.examLog.filter((r) => r.ok).length;
+  const total = TOTAL;
+  S.result = { benar, total, nilai: Math.round((benar / total) * 100) };
+  $("#mascot-name").innerHTML = mascotSVG(S.result.nilai >= 70 ? "happy" : "sad");
+  $("#name-subject").textContent = fullName(S.subject);
+  $("#player-name").value = lastPlayerName();
+  renderExamHistory("#leaderboard");
+  show("screen-name");
+}
+
+function completeExam(name) {
+  const { benar, total, nilai } = S.result;
+  const at = Date.now();
+  const list = getExamHistory();
+  list.push({ name, benar, total, nilai, at });
+  try {
+    localStorage.setItem(examKey(), JSON.stringify(list.slice(-100)));
+    localStorage.setItem("pb_last_name", name);
+  } catch (_) { /* penyimpanan penuh atau diblokir: hasil tetap ditampilkan */ }
+
+  $("#mascot-exam-done").innerHTML = mascotSVG(nilai >= 70 ? "happy" : "sad");
+  $("#exam-score").textContent = nilai;
+  $("#exam-sub").innerHTML = `<b class="ok">✅ ${benar} benar</b> · <b class="no">❌ ${total - benar} salah</b> dari ${total} soal`;
+  $("#exam-msg").textContent = nilai === 100 ? "Sempurna! Semua jawaban benar! 🏆"
+    : nilai >= 85 ? "Hebat sekali! Pertahankan ya! 🌟"
+    : nilai >= 70 ? "Bagus! Sedikit lagi menuju nilai sempurna. 💪"
+    : "Ayo pelajari lagi materinya, lalu coba ujian sekali lagi! 📖";
+
+  renderExamHistory("#exam-history-done", at);
+
+  $("#exam-review").innerHTML = `<h2>🔎 Pembahasan Soal</h2>` + S.examLog.map((r, i) => `
+    <div class="exam-q ${r.ok ? "ok" : "no"}">
+      <div class="exam-q-head"><span>${i + 1}.</span><span class="exam-q-tag">${r.q.tag}</span><span>${r.ok ? "✅" : "❌"}</span></div>
+      <div class="exam-q-text">${r.q.text}</div>
+      <div class="exam-q-ans">Jawabanmu: <b>${r.given}</b></div>
+      ${r.ok ? "" : `<div class="exam-q-key">Jawaban benar: <b>${correctText(r.q)}</b></div>`}
+      ${r.ok || !r.q.explain ? "" : `<div class="exam-q-exp">💡 ${escapeHtml(r.q.explain)}</div>`}
+    </div>`).join("");
+
+  show("screen-exam-done");
+  $("#screen-exam-done").scrollTop = 0;
+  if (nilai >= 70) {
+    Sfx.win();
+    Confetti.celebrate();
+  } else {
+    Sfx.lose();
+  }
+}
+
+/* ------------------------------------------------------------
    PAPAN PERINGKAT
    Halaman tersendiri berisi peringkat seluruh pelajaran, dan
    bisa dibuka langsung lewat tautan berakhiran #peringkat.
@@ -1238,6 +1479,17 @@ function rankUrl() {
 function renderRankPage() {
   // sub-pelajaran yang soalnya belum ada tidak perlu kartu peringkat
   $("#rank-list").innerHTML = SUBJECTS.filter((subj) => subj.bank && subj.bank.length).map((subj) => {
+    if (isExam(subj)) {
+      // ujian: 10 nilai tertinggi dari semua sesi
+      const top = getExamHistory(subj.id)
+        .sort((a, b) => b.nilai - a.nilai || a.at - b.at).slice(0, 10);
+      return `<section class="rank-card ${subj.warna || "green"}">
+        <h2>${subj.ico} ${escapeHtml(fullName(subj))}</h2>
+        ${top.length
+          ? top.map((h, i) => `<div class="rank-row"><span>${i + 1}.</span><strong>${escapeHtml(h.name)}</strong><small>Nilai ${h.nilai} · ${h.benar}/${h.total} benar</small></div>`).join("")
+          : '<p class="rank-empty">Belum ada yang mengerjakan ujian ini.</p>'}
+      </section>`;
+    }
     const scores = getLeaderboard(subj.id);
     return `<section class="rank-card ${subj.warna || "green"}">
       <h2>${subj.ico} ${escapeHtml(fullName(subj))}</h2>
@@ -1553,6 +1805,7 @@ function openTopic(g) {
   $("#topic-list").innerHTML = S.group.sub.map((s, i) => {
     const n = s.bank ? s.bank.length : 0;
     const meta = !n ? "Sedang disiapkan"
+      : isExam(s) ? `${s.ujian.soal} soal acak dari ${n} soal · tanpa waktu`
       : n > PER_SESSION ? `${PER_SESSION} soal acak dari ${n} soal`
       : `${n} soal · Kelas 2 SD`;
     return subjectButton(s, i, meta, n > 0);
@@ -1563,7 +1816,8 @@ function openTopic(g) {
     if (!isReady(s)) return;
     Sfx.init();
     Sfx.tap();
-    openDifficulty(s);
+    if (isExam(s)) openExam(s);
+    else openDifficulty(s);
   }));
 
   show("screen-topic");
@@ -1626,9 +1880,17 @@ function init() {
   $("#btn-home").addEventListener("click", () => show("screen-home"));
   $("#btn-quit").addEventListener("click", () => {
     stopTimer();
+    if (S.exam) {
+      if (confirm("Keluar dari ujian? Jawabanmu akan hilang.")) openExam(S.subject);
+      return;
+    }
     if (confirm("Keluar dari latihan? Kemajuanmu akan hilang.")) show("screen-home");
     else if (!S.locked) startTimer();
   });
+  $("#btn-exam-back").addEventListener("click", () => openTopic(S.subject.grup));
+  $("#btn-exam-start").addEventListener("click", () => { Sfx.init(); Sfx.tap(); startExam(S.subject); });
+  $("#btn-exam-again").addEventListener("click", () => { Sfx.init(); Sfx.tap(); startExam(S.subject); });
+  $("#btn-exam-home").addEventListener("click", () => openTopic(S.subject.grup));
 
   // dukungan papan ketik untuk yang bermain di laptop
   document.addEventListener("keydown", (e) => {
