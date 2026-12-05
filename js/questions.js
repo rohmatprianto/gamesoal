@@ -80,7 +80,7 @@ function buildSubjects() {
           ico: "🏆",
           nm: "Ujian ASAS I",
           ds: "Sesuai kisi-kisi ASAS: PG, PG kompleks, isian, dan essay",
-          warna: "asas",
+          warna: "asas hijau",   // kartu glossy berwarna hijau
           ujian: { soal: 40, komposisi: { pg: 24, pgk: 6, isian: 5, essay: 5 } },
           bank: SOAL_BINDO_ASAS,
           materi: MATERI_BINDO_ASAS

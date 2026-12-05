@@ -735,6 +735,14 @@ body{
 .subject.asas .subject-txt,.subject.asas .subject-go{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.2)}
 .rank-card.asas{border-color:#7fd0ff;background:linear-gradient(180deg,#eef9ff,#fff 60%)}
 
+/* varian hijau glossy (Ujian ASAS Bahasa Indonesia) */
+.subject.asas.hijau{
+  background:linear-gradient(160deg,#9cf05a 0%,#58cc02 40%,#3a9a00 100%);
+  box-shadow:0 5px 0 #2f7d00,0 8px 18px rgba(58,154,0,.35)
+}
+.subject.asas.hijau:active{box-shadow:0 0 0 #2f7d00}
+.rank-card.asas.hijau{border-color:#a5e36f;background:linear-gradient(180deg,#f1fde6,#fff 60%)}
+
 .btn-exam{
   background:linear-gradient(160deg,#5fd0ff,#1cb0f6 45%,#0a7fd6);
   box-shadow:0 4px 0 #075fa3;max-width:320px
