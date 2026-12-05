@@ -828,3 +828,10 @@ body{
   font-family:var(--font-fun);font-size:20px;color:#fff;min-width:46px;text-align:center;
   padding:2px 8px;border-radius:10px;background:linear-gradient(160deg,#5fd0ff,#0a7fd6)
 }
+
+/* penjelasan jawaban pada Ujian ASAS */
+.fb-desc .fb-line{display:block;margin-top:2px}
+.fb-desc .fb-key{color:var(--green-dark)}
+.fb-desc .fb-exp{display:block;margin-top:6px;color:var(--ink);font-weight:700}
+.fb-desc .ar{font-size:1.25em;line-height:1.5}
+.feedback .fb-desc{max-height:38vh;overflow-y:auto}

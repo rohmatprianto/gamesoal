@@ -1069,7 +1069,7 @@ function checkAnswer() {
     if (!ok) input.value = `${S.answer} → ${q.answers[0]}`;
   }
 
-  // ujian: jawaban dicatat tanpa diberi tahu benar-salahnya
+  // ujian: tanpa nyawa dan tanpa pengulangan soal, tetapi tetap diberi penjelasan
   if (S.exam) return examRecord(ok);
 
   ok ? onCorrect() : onWrong();
@@ -1148,13 +1148,18 @@ function showCombo(n) {
   setTimeout(() => el.classList.remove("show"), 1400);
 }
 
-function showFeedback(ok, title, desc) {
+/* descHtml dipakai ujian: penjelasannya berisi jawaban benar yang
+   bisa memuat lafal Arab, jadi ditulis sebagai HTML (isinya dari
+   bank soal sendiri, bukan dari ketikan pemain). */
+function showFeedback(ok, title, desc, descHtml) {
   const fb = $("#feedback");
   $("#fb-icon").textContent = ok ? "✅" : "💡";
   $("#fb-title").textContent = title;
-  $("#fb-desc").textContent = desc || "";
+  if (descHtml) $("#fb-desc").innerHTML = descHtml;
+  else $("#fb-desc").textContent = desc || "";
   fb.className = "feedback show " + (ok ? "ok" : "no");
-  $("#btn-next").textContent = S.hearts <= 0 ? "LIHAT HASIL" : "LANJUT";
+  $("#btn-next").textContent = S.exam && !S.queue.length ? "LIHAT NILAI"
+    : S.hearts <= 0 ? "LIHAT HASIL" : "LANJUT";
   $("#btn-next").focus();
 }
 
@@ -1307,7 +1312,8 @@ function renderLeaderboard(target = "#leaderboard") {
    Sub-pelajaran yang punya kunci "ujian" dimainkan sebagai ujian:
    - tanpa tingkat, tanpa nyawa, dan tanpa batas waktu
    - sejumlah ujian.soal soal diundi dari bank setiap kali mulai
-   - benar-salahnya tidak ditampilkan saat mengerjakan
+   - setiap jawaban langsung dinilai dan diberi penjelasan,
+     tetapi soal yang salah tidak diulang
    - di akhir: nilai (maksimal 100), daftar riwayat sesi dari
      sesi pertama sampai terakhir, dan pembahasan setiap soal
    ------------------------------------------------------------ */
@@ -1407,11 +1413,30 @@ function correctText(q) {
   return "";
 }
 
+/* Ujian: jawaban dicatat sekali (tidak diulang dan tanpa nyawa),
+   lalu langsung diberi tahu benar-salahnya beserta penjelasan. */
 function examRecord(ok) {
-  S.examLog.push({ q: S.q, ok, given: answerText(S.q, S.answer) });
+  const q = S.q;
+  const given = answerText(q, S.answer);
+  S.examLog.push({ q, ok, given });
   S.solved++;
-  Sfx.tap();
-  nextQuestion();
+  $("#progress-fill").style.width = (S.solved / TOTAL) * 100 + "%";
+
+  const jelas = q.explain ? `<span class="fb-exp">💡 ${escapeHtml(q.explain)}</span>` : "";
+  if (ok) {
+    Sfx.correct();
+    Confetti.burst(innerWidth / 2, innerHeight * 0.72, 26, { power: 9, spread: 2.2 });
+    if (navigator.vibrate) navigator.vibrate(30);
+    const puji = ["Benar! 🎉", "Hebat, jawabanmu tepat!", "Betul sekali! 🌟", "Pintar!"];
+    showFeedback(true, puji[Math.floor(Math.random() * puji.length)], "",
+      `<span class="fb-line">Jawabanmu <b>${given}</b> sudah benar.</span>${jelas}`);
+  } else {
+    Sfx.wrong();
+    failShake();
+    showFeedback(false, "Jawabanmu belum tepat", "",
+      `<span class="fb-line">Jawabanmu: <b>${given}</b></span>
+       <span class="fb-line">Jawaban yang benar: <b class="fb-key">${correctText(q)}</b></span>${jelas}`);
+  }
 }
 
 function finishExam() {
