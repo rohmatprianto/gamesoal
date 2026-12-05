@@ -103,7 +103,7 @@ function buildSubjects() {
       id: "grup-pai",
       ico: "🕌",
       nm: "Agama Islam",
-      ds: "Surah An-Nās, asmaulhusna, akhlak terpuji, azan, dan salat fardu",
+      ds: "Surah An-Nās, asmaulhusna, akhlak terpuji, azan, salat fardu, dan Nabi Nuh",
       warna: "orange",
       sub: [
         {
@@ -145,6 +145,14 @@ function buildSubjects() {
           ds: "Syarat salat, lima waktu, rakaat, niat, gerakan, dan bacaan salat",
           bank: SOAL_PAI_SALAT,
           materi: MATERI_PAI_SALAT
+        },
+        {
+          id: "pai-nuh",
+          ico: "🚢",
+          nm: "Nabi Nuh",
+          ds: "Kisah Nabi Nuh, kapal, banjir besar, dan sikap teladannya",
+          bank: SOAL_PAI_NUH,
+          materi: MATERI_PAI_NUH
         }
       ]
     }
