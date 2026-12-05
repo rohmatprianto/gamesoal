@@ -103,7 +103,7 @@ function buildSubjects() {
       id: "grup-pai",
       ico: "🕌",
       nm: "Agama Islam",
-      ds: "Surah An-Nās, asmaulhusna, azan, dan salat fardu",
+      ds: "Surah An-Nās, asmaulhusna, akhlak terpuji, azan, dan salat fardu",
       warna: "orange",
       sub: [
         {
@@ -121,6 +121,14 @@ function buildSubjects() {
           ds: "Asmaulhusna, zikir, dan akhlak mulia",
           bank: SOAL_PAI,
           materi: MATERI_PAI
+        },
+        {
+          id: "pai-akhlak",
+          ico: "💞",
+          nm: "Membiasakan Akhlak Terpuji",
+          ds: "Menyayangi sesama, empati, berkata lembut, dan jujur",
+          bank: SOAL_PAI_AKHLAK,
+          materi: MATERI_PAI_AKHLAK
         },
         {
           id: "pai-azan",
