@@ -53,7 +53,7 @@ function buildSubjects() {
       id: "grup-bindo",
       ico: "📚",
       nm: "Bahasa Indonesia",
-      ds: "Kalimat, kata tanya, nama tempat, dan tanda seru",
+      ds: "Kalimat, kata tanya, nama tempat, tanda seru, dan Ujian ASAS",
       warna: "blue",
       sub: [
         {
@@ -71,6 +71,19 @@ function buildSubjects() {
           ds: "Ciri dan fungsi ruangan, awalan di- dan kata depan di, kalimat larangan, perintah, ajakan",
           bank: SOAL_BINDO2,
           materi: MATERI_BINDO2
+        },
+        {
+          // ujian: konsepnya sama dengan Ujian ASAS PAI (40 soal acak,
+          // tanpa tingkat dan waktu, nilai maksimal 100), mengikuti
+          // kisi-kisi ASAS Bahasa Indonesia kelas 2.
+          id: "bindo-asas1",
+          ico: "🏆",
+          nm: "Ujian ASAS I",
+          ds: "Sesuai kisi-kisi ASAS: PG, PG kompleks, isian, dan essay",
+          warna: "asas",
+          ujian: { soal: 40, komposisi: { pg: 24, pgk: 6, isian: 5, essay: 5 } },
+          bank: SOAL_BINDO_ASAS,
+          materi: MATERI_BINDO_ASAS
         }
       ]
     },
