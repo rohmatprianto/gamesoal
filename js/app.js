@@ -1820,7 +1820,38 @@ function openTopic(g) {
     else openDifficulty(s);
   }));
 
+  renderTopicRank();
   show("screen-topic");
+}
+
+/* Peringkat ujian di halaman pelajaran besar (misalnya Agama Islam):
+   nilai tertinggi lebih dulu, lengkap dengan jumlah benar dan salah. */
+function renderTopicRank() {
+  const box = $("#topic-rank");
+  const ujian = S.group.sub.filter((s) => isExam(s) && isReady(s));
+  box.hidden = !ujian.length;
+  if (!ujian.length) return;
+
+  box.innerHTML = ujian.map((s) => {
+    const list = getExamHistory(s.id)
+      .sort((a, b) => b.nilai - a.nilai || a.at - b.at)
+      .slice(0, 10);
+    const medal = ["🥇", "🥈", "🥉"];
+    const rows = list.length
+      ? list.map((h, i) => `
+        <div class="trank-row ${i < 3 ? "top" : ""}">
+          <span class="trank-no">${medal[i] || i + 1 + "."}</span>
+          <span class="trank-name">${escapeHtml(h.name)}
+            <small>✅ ${h.benar} benar · ❌ ${h.total - h.benar} salah</small></span>
+          <span class="trank-nilai">${h.nilai}</span>
+        </div>`).join("")
+      : '<p class="rank-empty">Belum ada yang mengerjakan. Ayo jadi yang pertama!</p>';
+    return `<section class="trank-card">
+      <h2>${s.ico} Peringkat ${escapeHtml(s.nm)}</h2>
+      <div class="trank-head"><span>#</span><span>Nama</span><span>Nilai</span></div>
+      ${rows}
+    </section>`;
+  }).join("");
 }
 
 /* ------------------------------------------------------------

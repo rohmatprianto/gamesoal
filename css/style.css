@@ -808,3 +808,23 @@ body{
 .exam-q-ans{color:var(--ink-soft);font-weight:800}
 .exam-q-key{color:var(--green-dark);font-weight:800}
 .exam-q-exp{color:var(--ink-soft);font-size:12.5px}
+
+/* peringkat ujian di halaman pelajaran (misalnya Agama Islam) */
+.topic-rank{max-width:340px;margin-top:8px}
+.trank-card{
+  border:2px solid #7fd0ff;border-bottom-width:4px;border-radius:16px;padding:12px 12px 6px;
+  background:linear-gradient(180deg,#eef9ff,#fff 55%)
+}
+.trank-card h2{font-family:var(--font-fun);font-size:19px;margin:0 0 6px;color:#0a6fc0}
+.trank-head,.trank-row{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center}
+.trank-head{font-size:11px;font-weight:900;color:var(--ink-soft);text-transform:uppercase;padding:0 4px 4px;border-bottom:2px solid #d6efff}
+.trank-row{padding:8px 4px;border-bottom:1px solid var(--line)}
+.trank-row:last-child{border-bottom:0}
+.trank-row.top{background:rgba(255,200,0,.08)}
+.trank-no{font-weight:900;font-size:15px;text-align:center}
+.trank-name{font-weight:900;font-size:14px;display:flex;flex-direction:column;min-width:0;text-align:left;word-break:break-word}
+.trank-name small{font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+.trank-nilai{
+  font-family:var(--font-fun);font-size:20px;color:#fff;min-width:46px;text-align:center;
+  padding:2px 8px;border-radius:10px;background:linear-gradient(160deg,#5fd0ff,#0a7fd6)
+}
