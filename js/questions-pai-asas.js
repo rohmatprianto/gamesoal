@@ -1,6 +1,6 @@
 /* ============================================================
    BANK SOAL — UJIAN ASAS I (Asesmen Sumatif Akhir Semester)
-   Pendidikan Agama Islam, Kelas 2 SD. 114 soal.
+   Pendidikan Agama Islam, Kelas 2 SD. 141 soal.
 
    Disusun mengikuti KISI-KISI SOAL ASAS PAI Kelas 2
    Tahun Pelajaran 2026-2027:
@@ -10,17 +10,20 @@
                           Al-Ḥafiẓ, Al-Walī, Al-'Alīm, Al-Kabīr
    Bab 3 Akhlak Terpuji : akhlakulkarimah, menyayangi sesama,
                           empati, dan jujur beserta caranya
-   Bab 4 Azan           : arti azan dan ikamah, lafalnya, dan
-                          cara menjawab azan
+   Bab 4 Azan           : arti azan dan ikamah, lafalnya, cara
+                          menjawab azan, dan salat sunah kabliah
    Bab 5 Salat Fardu    : rukun Islam, arti salat, syarat wajib
-                          dan syarat sah, salat fardu dan hukumnya
+                          dan syarat sah, salat fardu dan hukumnya,
+                          gerakan, bacaan, dan pembatal salat
    Bab 6 Nabi Nuh       : kisah, mukjizat, dan sikap teladannya
 
    Isi soal diambil dari buku PAI dan Budi Pekerti SD Kelas II
    (termasuk soal Penilaian Akhir Semester I, hlm. 115–119)
    yang sudah dipakai pada bank tiap bab.
 
-   BENTUK SOAL (tiap bab: 10 PG, 3 PG kompleks, 3 isian, 3 essay)
+   BENTUK SOAL (tiap bab minimal 10 PG, 3 PG kompleks, 3 isian,
+   3 essay; Azan dan Salat Fardu lebih banyak karena ada tambahan
+   salat kabliah serta gerakan, bacaan, dan pembatal salat)
    - mcq   : Pilihan Ganda, empat pilihan A–D (answer = indeks)
    - mcqm  : Pilihan Ganda Kompleks, jawaban lebih dari satu
              (answers = daftar indeks yang benar)
@@ -42,8 +45,8 @@ const MATERI_PAI_ASAS = [
   { ico: "📗", nm: "Bab 1 · Surah An-Nās", ds: "Mengenal surah, melafalkan dan meneladani kandungannya, pengamalan sehari-hari" },
   { ico: "🕌", nm: "Bab 2 · Asmaulhusna", ds: "Arti asmaulhusna; Al-Ḥafiẓ, Al-Walī, Al-'Alīm, Al-Kabīr dan teladannya" },
   { ico: "💞", nm: "Bab 3 · Akhlak Terpuji", ds: "Akhlakulkarimah, menyayangi sesama, empati, dan jujur beserta caranya" },
-  { ico: "📢", nm: "Bab 4 · Azan dan Ikamah", ds: "Arti azan dan ikamah, lafalnya, dan cara menjawab azan" },
-  { ico: "🤲", nm: "Bab 5 · Salat Fardu", ds: "Rukun Islam, arti salat, syarat wajib dan sah, salat fardu dan hukumnya" },
+  { ico: "📢", nm: "Bab 4 · Azan dan Ikamah", ds: "Arti azan dan ikamah, lafalnya, cara menjawab azan, dan salat sunah kabliah" },
+  { ico: "🤲", nm: "Bab 5 · Salat Fardu", ds: "Rukun Islam, syarat salat, salat fardu dan hukumnya, gerakan, bacaan, dan pembatal salat" },
   { ico: "🚢", nm: "Bab 6 · Nabi Nuh", ds: "Kisah Nabi Nuh, mukjizatnya, dan sikap teladannya" }
 ];
 
@@ -562,7 +565,7 @@ const SOAL_PAI_ASAS = [
   },
 
   /* =========================================================
-     BAB 4 — AZAN DAN IKAMAH (19 soal)
+     BAB 4 — AZAN DAN IKAMAH (23 soal)
      ========================================================= */
 
   /* --- Pilihan Ganda --- */
@@ -720,8 +723,37 @@ const SOAL_PAI_ASAS = [
     explain: "Saat mendengar azan, kita berhenti dari kegiatan, mendengarkan, dan menjawab azan."
   },
 
+  /* --- Salat sunah kabliah --- */
+  {
+    tag: "Azan", type: "mcq", grid: true,
+    text: "Salat sunah kabliah dilakukan sebanyak ...",
+    options: ["Dua rakaat", "Tiga rakaat", "Empat rakaat", "Enam rakaat"],
+    answer: 0,
+    explain: "Di antara azan dan ikamah ada salat sunah kabliah dua rakaat."
+  },
+  {
+    tag: "Azan", type: "mcq",
+    text: "Salat sunah kabliah dikerjakan ...",
+    options: ["Di antara azan dan ikamah", "Sebelum azan", "Setelah salam", "Sambil mendengar azan"],
+    answer: 0,
+    explain: "Setelah azan, jemaah salat sunah kabliah, lalu ikamah dikumandangkan dan salat berjemaah dimulai."
+  },
+  {
+    tag: "Azan", type: "fill",
+    text: "Salat sunah kabliah dilakukan sebanyak ... rakaat",
+    layout: [{ t: "slot", ans: 2, max: 1 }],
+    explain: "Setelah azan, jemaah salat sunah kabliah sebanyak dua rakaat."
+  },
+  {
+    tag: "Azan", type: "essay",
+    text: "Apa yang dilakukan jemaah di masjid di antara azan dan ikamah?",
+    kunci: [["kabliah", "qabliyah", "qobliyah", "qobliah", "kobliah", "sunah", "sunnah"]],
+    model: "Jemaah salat sunah kabliah dua rakaat.",
+    explain: "Di antara azan dan ikamah, jemaah salat sunah kabliah dua rakaat. Setelah itu ikamah dan salat berjemaah dimulai."
+  },
+
   /* =========================================================
-     BAB 5 — SALAT FARDU (19 soal)
+     BAB 5 — SALAT FARDU (42 soal)
      ========================================================= */
 
   /* --- Pilihan Ganda --- */
@@ -863,6 +895,186 @@ const SOAL_PAI_ASAS = [
     min: 4,
     model: "Subuh, Zuhur, Asar, Magrib, dan Isya.",
     explain: "Lima salat fardu: Subuh (2 rakaat), Zuhur (4), Asar (4), Magrib (3), dan Isya (4)."
+  },
+
+  /* --- Gerakan, bacaan, dan pembatal salat --- */
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Membungkukkan badan 90 derajat dan kedua tangan memegang lutut merupakan gerakan ...",
+    options: ["Rukuk", "Sujud", "Iktidal", "Salam"],
+    answer: 0,
+    explain: "Rukuk dilakukan dengan membungkukkan badan hingga membentuk sudut 90 derajat dan memegang lutut."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Sujud yaitu menempelkan ... ke sajadah",
+    options: ["Wajah", "Punggung", "Siku saja", "Lutut saja"],
+    answer: 0,
+    explain: "Sujud yaitu menempelkan wajah ke sajadah. Telapak tangan di samping wajah."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Salam dilakukan dengan menengokkan wajah ke ...",
+    options: ["Kanan dan kiri", "Atas dan bawah", "Depan saja", "Belakang"],
+    answer: 0,
+    explain: "Salam dilakukan dengan menengokkan wajah ke kanan dan kiri."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Tasyahud awal dilakukan pada rakaat ...",
+    options: ["Kedua", "Pertama", "Ketiga", "Keempat"],
+    answer: 0,
+    explain: "Tasyahud awal dilakukan pada rakaat kedua."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Kunut hanya dilakukan saat salat ...",
+    options: ["Subuh", "Zuhur", "Magrib", "Isya"],
+    answer: 0,
+    explain: "Kunut hukumnya sunah dan dilakukan hanya saat salat Subuh, setelah iktidal pada rakaat kedua."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq",
+    text: "Pernyataan yang salah tentang gerakan salat adalah ...",
+    options: [
+      "Sujud dilakukan satu kali dalam setiap rakaat",
+      "Rukuk dilakukan dengan membungkukkan badan",
+      "Salam dilakukan dengan menengok ke kanan dan kiri",
+      "Tasyahud awal dilakukan pada rakaat kedua"
+    ],
+    answer: 0,
+    explain: "Sujud dilakukan dua kali dalam setiap rakaat, bukan satu kali."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Perhatikan lafal berikut!" + AR_SUJUD + "Lafal di atas adalah bacaan salat ketika ...",
+    options: ["Sujud", "Rukuk", "Iktidal", "Salam"],
+    answer: 0,
+    explain: "Subḥāna rabbiyal-a'lā wa biḥamdih dibaca ketika sujud."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Perhatikan lafal berikut!" + AR_RUKUK + "Lafal di atas dibaca ketika ...",
+    options: ["Rukuk", "Sujud", "Iktidal", "Salam"],
+    answer: 0,
+    explain: "Subḥāna rabbiyal-'aẓīmi wa biḥamdih dibaca ketika rukuk."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Perhatikan lafal berikut!" + AR_SALAM + "Lafal di atas dibaca pada gerakan ...",
+    options: ["Salam", "Rukuk", "Sujud", "Takbiratulihram"],
+    answer: 0,
+    explain: "Lafal salam dibaca sambil menoleh ke kanan dan ke kiri di akhir salat."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq",
+    text: "Bacaan ketika iktidal adalah ...",
+    options: [AR_IKTIDAL, AR_SUJUD, AR_SALAM, AR_RUKUK],
+    answer: 0,
+    explain: "Ketika iktidal dibaca sami'allāhu liman ḥamidah."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq",
+    text: "Batal salat artinya ...",
+    options: [
+      "Salat tidak diterima oleh Allah dan harus diulang",
+      "Salat diterima oleh Allah",
+      "Salat sudah selesai",
+      "Salat dikerjakan berjemaah"
+    ],
+    answer: 0,
+    explain: "Batal salat artinya salat tidak diterima oleh Allah. Salat harus diulang kembali."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq",
+    text: "Berikut hal yang membatalkan salat, kecuali ...",
+    options: [
+      "Membaca Surah Al-Fātiḥah",
+      "Makan dan minum ketika salat",
+      "Berbicara selain bacaan salat",
+      "Membelakangi kiblat"
+    ],
+    answer: 0,
+    explain: "Membaca Al-Fātiḥah adalah bacaan wajib dalam salat, bukan pembatal salat."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq", grid: true,
+    text: "Keluarga Reno salat Magrib berjemaah di rumah. Reno dan Amar bercanda ketika salat.<br>Hukum salat Reno dan Amar adalah ...",
+    options: ["Tidak sah", "Sah", "Sunah", "Wajib"],
+    answer: 0,
+    explain: "Bercanda berarti berbicara dan banyak bergerak selain gerakan salat. Salat mereka tidak sah dan harus diulang."
+  },
+  {
+    tag: "Salat Fardu", type: "mcq",
+    text: "Nisa buang angin ketika salat.<br>Sebaiknya Nisa ...",
+    options: [
+      "Berwudu dan mengulang salat",
+      "Melanjutkan salat",
+      "Tidur saja",
+      "Pindah tempat lalu melanjutkan salat"
+    ],
+    answer: 0,
+    explain: "Buang angin adalah hadas kecil yang membatalkan salat. Nisa harus berwudu lagi dan mengulang salatnya."
+  },
+  {
+    tag: "Salat Fardu", type: "mcqm",
+    text: "Pilih semua hal yang membatalkan salat.",
+    options: ["Makan dan minum", "Banyak bergerak", "Mendahului imam", "Membaca doa iftitah", "Rukuk dengan tumakninah"],
+    answers: [0, 1, 2],
+    explain: "Makan dan minum, banyak bergerak, dan mendahului imam membatalkan salat. Doa iftitah dan rukuk dengan tumakninah adalah bagian dari salat."
+  },
+  {
+    tag: "Salat Fardu", type: "mcqm",
+    text: "Pilih semua gerakan salat.",
+    options: ["Takbiratulihram", "Rukuk", "Sujud", "Bercanda", "Makan dan minum"],
+    answers: [0, 1, 2],
+    explain: "Takbiratulihram, rukuk, dan sujud adalah gerakan salat. Bercanda serta makan dan minum justru membatalkan salat."
+  },
+  {
+    tag: "Salat Fardu", type: "fill",
+    text: "Sujud dilakukan ... kali dalam setiap rakaat salat",
+    layout: [{ t: "slot", ans: 2, max: 1 }],
+    explain: "Sujud dilakukan dua kali dalam setiap rakaat salat."
+  },
+  {
+    tag: "Salat Fardu", type: "fill",
+    text: "Bacaan Subḥāna rabbiyal 'aẓīmi wa biḥamdih ketika rukuk dibaca sebanyak ... kali",
+    layout: [{ t: "slot", ans: 3, max: 1 }],
+    explain: "Bacaan rukuk dibaca tiga kali (3×)."
+  },
+  {
+    tag: "Salat Fardu", type: "text",
+    text: "Gerakan membungkukkan badan dengan kedua tangan memegang lutut disebut ...",
+    answers: ["rukuk", "ruku"],
+    explain: "Gerakan membungkuk dengan tangan memegang lutut disebut rukuk."
+  },
+  {
+    tag: "Salat Fardu", type: "text",
+    text: "Salat diawali dengan gerakan ...",
+    answers: ["takbiratulihram", "takbiratul ihram", "takbiratulihrom", "takbiratul ihrom", "takbir"],
+    explain: "Salat diawali takbiratulihram, lalu doa iftitah, membaca Al-Fātiḥah, rukuk, iktidal, dan sujud."
+  },
+  {
+    tag: "Salat Fardu", type: "essay",
+    text: "Sebutkan hal yang membatalkan salat! (minimal dua)",
+    kunci: [["makan", "minum"], ["bicara", "ngobrol", "bercanda"], ["gerak"], ["kiblat"], ["imam"], ["angin", "kentut", "hadas"]],
+    min: 2,
+    model: "Makan dan minum, berbicara, banyak bergerak, membelakangi kiblat, mendahului imam, dan buang angin.",
+    explain: "Hal yang membatalkan salat antara lain makan dan minum, berbicara, banyak bergerak, membelakangi kiblat, mendahului imam, dan buang angin."
+  },
+  {
+    tag: "Salat Fardu", type: "essay",
+    text: "Bagaimana cara melakukan rukuk?",
+    kunci: [["bungkuk"], ["lutut"]],
+    model: "Membungkukkan badan dan kedua tangan memegang lutut.",
+    explain: "Rukuk dilakukan dengan membungkukkan badan hingga membentuk sudut 90 derajat dan kedua tangan memegang lutut."
+  },
+  {
+    tag: "Salat Fardu", type: "essay",
+    text: "Nisa buang angin ketika salat. Apa yang harus Nisa lakukan?",
+    kunci: [["wudu", "wudhu", "wudlu", "wuduk"], ["ulang"]],
+    model: "Nisa harus berwudu lagi lalu mengulang salatnya.",
+    explain: "Buang angin membatalkan salat. Nisa harus berwudu lagi dan mengulang salatnya."
   },
 
   /* =========================================================
