@@ -522,25 +522,42 @@ body{
    ============================================================ */
 .bottom-bar{padding:14px 18px 22px;border-top:2px solid var(--line);background:#fff;flex:none}
 .bottom-bar.static{border-top:0}
+/* Hasil jawaban tampil sebagai modal di tengah layar agar mudah dibaca */
 .feedback{
-  position:absolute;left:0;right:0;bottom:0;transform:translateY(110%);
-  transition:transform .28s cubic-bezier(.34,1.4,.64,1);padding:16px 18px 22px;z-index:20
+  position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(25,35,45,.55);
+  opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s
 }
-.feedback.show{transform:translateY(0)}
-.feedback.ok{background:var(--green-soft)}
-.feedback.no{background:var(--red-soft)}
-.fb-inner{display:flex;flex-direction:column;gap:14px}
-.fb-head{display:flex;gap:12px;align-items:flex-start}
+.feedback.show{opacity:1;visibility:visible}
+.fb-inner{
+  width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;align-items:center;
+  gap:10px;padding:22px 20px 20px;border-radius:24px;background:#fff;text-align:center;
+  border:3px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.3);
+  transform:scale(.85);transition:transform .28s cubic-bezier(.34,1.4,.64,1)
+}
+.feedback.show .fb-inner{transform:scale(1)}
+.feedback.ok .fb-inner{background:var(--green-soft);border-color:var(--green)}
+.feedback.no .fb-inner{background:var(--red-soft);border-color:var(--red)}
 .fb-icon{
-  width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;
-  font-size:24px;flex:none;animation:pop .35s
+  width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;
+  font-size:36px;flex:none;animation:pop .35s;box-shadow:0 3px 0 rgba(0,0,0,.08)
 }
-.fb-title{font-family:var(--font-fun);font-size:22px;line-height:1.1}
+.fb-badge{
+  font-size:13px;font-weight:900;letter-spacing:1px;color:#fff;border-radius:999px;padding:4px 14px
+}
+.feedback.ok .fb-badge{background:var(--green-dark)}
+.feedback.no .fb-badge{background:var(--red-dark)}
+.fb-title{font-family:var(--font-fun);font-size:26px;line-height:1.15}
 .feedback.ok .fb-title{color:var(--green-dark)}
 .feedback.no .fb-title{color:var(--red-dark)}
-.fb-desc{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.35}
-.feedback.ok .fb-desc{color:#4a7c14}
-.feedback.no .fb-desc{color:#b93030}
+.fb-desc{
+  width:100%;font-size:16px;font-weight:700;line-height:1.45;text-align:left;
+  overflow-y:auto;min-height:0;flex:0 1 auto
+}
+.fb-desc:empty{display:none}
+.feedback.ok .fb-desc{color:#3f6d10}
+.feedback.no .fb-desc{color:#b02a2a}
+.fb-inner #btn-next{width:100%;margin-top:6px;flex:none}
 .feedback.ok #btn-next{background:var(--green);box-shadow:0 4px 0 var(--green-dark)}
 .feedback.no #btn-next{background:var(--red);box-shadow:0 4px 0 var(--red-dark)}
 
@@ -840,9 +857,8 @@ body{
 /* penjelasan jawaban pada Ujian ASAS */
 .fb-desc .fb-line{display:block;margin-top:2px}
 .fb-desc .fb-key{color:var(--green-dark)}
-.fb-desc .fb-exp{display:block;margin-top:6px;color:var(--ink);font-weight:700}
+.fb-desc .fb-exp{display:block;margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700}
 .fb-desc .ar{font-size:1.25em;line-height:1.5}
-.feedback .fb-desc{max-height:38vh;overflow-y:auto}
 
 /* Ujian ASAS: pilihan berhuruf A–D dan kotak essay */
 .opt.lettered{display:flex;align-items:center;gap:10px;text-align:left}

@@ -1191,10 +1191,12 @@ function showCombo(n) {
    bank soal sendiri, bukan dari ketikan pemain). */
 function showFeedback(ok, title, desc, descHtml) {
   const fb = $("#feedback");
-  $("#fb-icon").textContent = ok ? "✅" : "💡";
+  $("#fb-icon").textContent = ok ? "✅" : "❌";
+  $("#fb-badge").textContent = ok ? "JAWABAN BENAR" : "JAWABAN SALAH";
   $("#fb-title").textContent = title;
+  // penjelasan soal biasa ditaruh di kotak putih seperti pada ujian
   if (descHtml) $("#fb-desc").innerHTML = descHtml;
-  else $("#fb-desc").textContent = desc || "";
+  else $("#fb-desc").innerHTML = desc ? `<span class="fb-exp">💡 ${escapeHtml(desc)}</span>` : "";
   fb.className = "feedback show " + (ok ? "ok" : "no");
   $("#btn-next").textContent = S.exam && !S.queue.length ? "LIHAT NILAI"
     : S.hearts <= 0 ? "LIHAT HASIL" : "LANJUT";
