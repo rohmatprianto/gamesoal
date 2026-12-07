@@ -91,7 +91,7 @@ function buildSubjects() {
       id: "grup-pancasila",
       ico: "🦅",
       nm: "Pancasila",
-      ds: "Garuda Pancasila, hobi, ciri fisik dan non fisik",
+      ds: "Garuda Pancasila, hobi, ciri fisik dan non fisik, dan Ujian ASAS",
       warna: "purple",
       sub: [
         {
@@ -109,6 +109,19 @@ function buildSubjects() {
           ds: "Hobi, waktu senggang, menghargai teman, ciri fisik dan non fisik",
           bank: SOAL_PANCASILA2,
           materi: MATERI_PANCASILA2
+        },
+        {
+          // ujian: konsepnya sama dengan Ujian ASAS PAI dan Bahasa Indonesia
+          // (40 soal acak, tanpa tingkat dan waktu, nilai maksimal 100),
+          // mengikuti 13 kisi-kisi ASAS Pendidikan Pancasila kelas 2.
+          id: "pancasila-asas1",
+          ico: "🏆",
+          nm: "Ujian ASAS I",
+          ds: "Sesuai kisi-kisi ASAS: PG, PG kompleks, isian, dan essay",
+          warna: "asas kuning",   // kartu glossy berwarna kuning
+          ujian: { soal: 40, komposisi: { pg: 24, pgk: 6, isian: 5, essay: 5 } },
+          bank: SOAL_PANCASILA_ASAS,
+          materi: MATERI_PANCASILA_ASAS
         }
       ]
     },
