@@ -193,6 +193,68 @@ function buildSubjects() {
           materi: MATERI_PAI_ASAS
         }
       ]
+    },
+    {
+      // Bahasa Arab mengikuti resume pelajaran kelas 2 (4 bab)
+      id: "grup-arab",
+      ico: "🕋",
+      nm: "Bahasa Arab",
+      ds: "Perkenalan, urutan angka, mudzakkar dan muannats, dan Ujian ASAS",
+      warna: "teal",
+      sub: [
+        {
+          id: "arab1",
+          ico: "👦",
+          nm: "Bab 1 · Man Hādzā & Mā Hādzā",
+          ds: "Perkenalan, kata tanya مَنْ dan مَا, mufradat mudzakkar",
+          // membaca dialog dan mengetik isian latin perlu waktu lebih panjang
+          waktu: { easy: 60, normal: 75, hard: 90 },
+          bank: SOAL_ARAB1,
+          materi: MATERI_ARAB1
+        },
+        {
+          id: "arab2",
+          ico: "🥇",
+          nm: "Bab 2 · Man al-Awwal?",
+          ds: "Urutan angka mudzakkar dan pengertian isim mudzakkar",
+          // membaca dialog dan mengetik isian latin perlu waktu lebih panjang
+          waktu: { easy: 60, normal: 75, hard: 90 },
+          bank: SOAL_ARAB2,
+          materi: MATERI_ARAB2
+        },
+        {
+          id: "arab3",
+          ico: "🏅",
+          nm: "Bab 3 · Man al-Ūlā?",
+          ds: "Urutan angka muannats dan pengertian isim muannats",
+          // membaca dialog dan mengetik isian latin perlu waktu lebih panjang
+          waktu: { easy: 60, normal: 75, hard: 90 },
+          bank: SOAL_ARAB3,
+          materi: MATERI_ARAB3
+        },
+        {
+          id: "arab4",
+          ico: "👧",
+          nm: "Bab 4 · Man Hādzihi & Mā Hādzihi",
+          ds: "Perkenalan, هٰذِهِ, mufradat muannats",
+          // membaca dialog dan mengetik isian latin perlu waktu lebih panjang
+          waktu: { easy: 60, normal: 75, hard: 90 },
+          bank: SOAL_ARAB4,
+          materi: MATERI_ARAB4
+        },
+        {
+          // ujian: konsep sama dengan Ujian ASAS pelajaran lain (40 soal acak,
+          // tanpa tingkat dan waktu, nilai maksimal 100), soal dari keempat bab.
+          id: "arab-asas1",
+          ico: "🏆",
+          nm: "Ujian ASAS I",
+          ds: "Bab 1–4: PG, PG kompleks, isian, dan essay",
+          warna: "asas oranye",   // kartu glossy berwarna oranye
+          ujian: { soal: 40, komposisi: { pg: 24, pgk: 6, isian: 5, essay: 5 } },
+          bank: SOAL_ARAB_ASAS,
+          materi: MATERI_ARAB_ASAS
+        }
+      ]
     }
   ];
 }
