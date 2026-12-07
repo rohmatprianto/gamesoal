@@ -243,14 +243,19 @@ function buildSubjects() {
           materi: MATERI_ARAB4
         },
         {
-          // ujian: konsep sama dengan Ujian ASAS pelajaran lain (40 soal acak,
-          // tanpa tingkat dan waktu, nilai maksimal 100), soal dari keempat bab.
+          // ujian: mengikuti lembar latihan soal ASAS Bahasa Arab (15 soal acak,
+          // tanpa tingkat dan waktu, nilai maksimal 100). Pilihan berhuruf أ ب ج.
           id: "arab-asas1",
           ico: "🏆",
           nm: "Ujian ASAS I",
-          ds: "Bab 1–4: PG, PG kompleks, isian, dan essay",
+          ds: "Bab 1–4: PG, PG kompleks, menjodohkan, isian, dan uraian",
           warna: "asas oranye",   // kartu glossy berwarna oranye
-          ujian: { soal: 40, komposisi: { pg: 24, pgk: 6, isian: 5, essay: 5 } },
+          ujian: {
+            soal: 15,
+            komposisi: { pg: 5, pgk: 2, jodoh: 2, isian: 3, essay: 3 },
+            nama: { essay: "Uraian" },
+            huruf: "arab"
+          },
           bank: SOAL_ARAB_ASAS,
           materi: MATERI_ARAB_ASAS
         }

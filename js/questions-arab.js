@@ -24,8 +24,8 @@
    - normal : memilih هٰذَا/هٰذِهِ, melengkapi dialog, menjodohkan
    - hard   : membaca dialog, menerjemahkan, isian latin, essay
 
-   Bank SOAL_ARAB_ASAS disusun dari keempat bab (PG, PG kompleks,
-   isian, essay) untuk Ujian ASAS.
+   Bank SOAL_ARAB_ASAS mengikuti lembar latihan soal ASAS (PG 3
+   pilihan, PG kompleks, menjodohkan, isian, uraian) dari Bab 1–4.
    ============================================================ */
 
 const arb = (s) => `<span class="ar">${s}</span>`;
@@ -1243,16 +1243,352 @@ const SOAL_ARAB4 = [
 ];
 
 /* ============================================================
-   UJIAN ASAS — gabungan keempat bab, hanya bentuk soal ujian
-   (PG, PG kompleks, isian, essay). Soal bergambar dialog tetap
-   ikut, karena dialognya tampil di atas soal.
+   UJIAN ASAS — mengikuti lembar "LATIHAN SOAL BAHASA ARAB KELAS 2":
+   A. Pilihan ganda (3 pilihan أ ب ج)
+   B. PG kompleks (boleh memilih lebih dari satu)
+   C. Menjodohkan
+   D. Isian titik-titik
+   E. Uraian
+   Soal pada lembar itu ikut di sini, ditambah soal sejenis dari
+   resume Bab 1–4 supaya tiap ujian mendapat soal acak.
    ============================================================ */
 const MATERI_ARAB_ASAS = [
-  { ico: "1️⃣", nm: "Bab 1 · Man Hādzā & Mā Hādzā", ds: "Perkenalan dan mufradat isim mudzakkar" },
-  { ico: "2️⃣", nm: "Bab 2 · Man al-Awwal?", ds: "Urutan angka mudzakkar dan pengertian isim mudzakkar" },
-  { ico: "3️⃣", nm: "Bab 3 · Man al-Ūlā?", ds: "Urutan angka muannats dan pengertian isim muannats" },
-  { ico: "4️⃣", nm: "Bab 4 · Man Hādzihi & Mā Hādzihi", ds: "Perkenalan dan mufradat isim muannats" }
+  { ico: "❓", nm: "Kata Tanya", ds: "مَنْ siapa, مَا apa; مَنْ هٰذَا untuk orang, مَا هٰذَا untuk benda" },
+  { ico: "💬", nm: "Arti Kalimat", ds: "هٰذَا / هٰذِهِ + mufradat, dan artinya" },
+  { ico: "👦👧", nm: "Mudzakkar & Muannats", ds: "Isim muannats ada ta marbuthah (ة) di akhirnya, isim mudzakkar tidak" },
+  { ico: "🔢", nm: "Bilangan Urut", ds: "الْأَوَّلُ – الْعَاشِرُ (mudzakkar), الْأُوْلَى – الْعَاشِرَةُ (muannats)" }
 ];
 
-const SOAL_ARAB_ASAS = [...SOAL_ARAB1, ...SOAL_ARAB2, ...SOAL_ARAB3, ...SOAL_ARAB4]
-  .filter((q) => ["mcq", "mcqm", "text", "fill", "essay"].includes(q.type));
+/* Kosakata dari resume, untuk uraian "tulis 1 kosa kata". Kunci
+   berawalan "=" dicocokkan per kata, jadi وَالِد tidak ikut cocok
+   pada وَالِدَة. */
+const KATA_MUDZAKKAR = ["walidun", "walid", "waalidun", "waalid", "ibnun", "ibn", "zamilun", "zamil",
+  "zamiilun", "zamiil", "muallimun", "muallim", "mualimun", "mualim", "hadza", "haadzaa", "hadzaa",
+  "والد", "ابن", "زميل", "معلم", "هذا"].map((k) => "=" + k);
+const KATA_MUANNATS = ["walidatun", "walidah", "waalidatun", "waalidah", "ibnatun", "ibnah", "zamilatun",
+  "zamilah", "zamiilatun", "muallimatun", "muallimah", "mualimatun", "mualimah", "hadzihi", "haadzihi",
+  "والدة", "ابنة", "زميلة", "معلمة", "هذه"].map((k) => "=" + k);
+
+const SOAL_ARAB_ASAS = [
+  /* ---------- A. Pilihan ganda: 3 pilihan, jawaban benar ditulis pertama ---------- */
+  {
+    tag: "Kata Tanya", type: "mcq",
+    text: "Kata yang memiliki arti \"Apa\" adalah …",
+    options: [arb("مَا"), arb("مَنْ"), arb("عَلَى")],
+    answer: 0,
+    explain: "مَا artinya apa, مَنْ artinya siapa."
+  },
+  {
+    tag: "Kata Tanya", type: "mcq",
+    text: "Kata yang memiliki arti \"Siapa\" adalah …",
+    options: [arb("مَنْ"), arb("مَا"), arb("هٰذَا")],
+    answer: 0,
+    explain: "مَنْ artinya siapa, مَا artinya apa, هٰذَا artinya ini."
+  },
+  {
+    tag: "Kata Tanya", type: "mcq",
+    text: "Kata tanya yang tepat untuk menanyakan \"Apa ini?\" (benda mudzakkar) adalah …",
+    options: [arb("مَا هٰذَا؟"), arb("هٰذَا وَالِدٌ"), arb("وَالِدَةٌ")],
+    answer: 0,
+    explain: "مَا هٰذَا؟ artinya \"Apa ini?\", dipakai untuk menanyakan benda."
+  },
+  {
+    tag: "Kata Tanya", type: "mcq",
+    text: `Untuk menanyakan orang laki-laki, kita bertanya …`,
+    options: [arb("مَنْ هٰذَا؟"), arb("مَا هٰذَا؟"), arb("مَا هٰذِهِ؟")],
+    answer: 0,
+    explain: "مَنْ هٰذَا؟ (siapa ini?) untuk orang laki-laki; مَا untuk benda."
+  },
+  {
+    tag: "Arti Kalimat", type: "mcq",
+    text: `${arb("مَنْ هٰذَا؟")} memiliki arti …`,
+    options: ["Siapa ini?", "Apa ini?", "Ini buku"],
+    answer: 0,
+    explain: "مَنْ = siapa, هٰذَا = ini. Jadi مَنْ هٰذَا؟ artinya \"Siapa ini?\""
+  },
+  {
+    tag: "Arti Kalimat", type: "mcq",
+    text: `${arb("مَا هٰذِهِ؟")} memiliki arti …`,
+    options: ["Apa ini?", "Siapa ini?", "Ini ibu"],
+    answer: 0,
+    explain: "مَا = apa, هٰذِهِ = ini (untuk muannats). Jadi artinya \"Apa ini?\""
+  },
+  {
+    tag: "Arti Kalimat", type: "mcq",
+    text: "Tulisan bahasa Arab yang tepat untuk \"Ini guru (laki-laki)\" adalah …",
+    options: [arb("هٰذَا مُعَلِّمٌ"), arb("هٰذِهِ أُمٌّ"), arb("مَنْ أَنْتَ")],
+    answer: 0,
+    explain: "هٰذَا = ini (laki-laki), مُعَلِّمٌ = guru laki-laki."
+  },
+  {
+    tag: "Arti Kalimat", type: "mcq",
+    text: "Tulisan bahasa Arab yang tepat untuk \"Ini teman perempuan\" adalah …",
+    options: [arb("هٰذِهِ زَمِيْلَةٌ"), arb("هٰذَا زَمِيْلٌ"), arb("مَنْ هٰذِهِ")],
+    answer: 0,
+    explain: "هٰذِهِ = ini (perempuan), زَمِيْلَةٌ = teman perempuan."
+  },
+  {
+    tag: "Arti Kalimat", type: "mcq",
+    text: `${arb("هٰذَا وَالِدٌ")} artinya …`,
+    options: ["Ini ayah", "Ini ibu", "Siapa ayah?"],
+    answer: 0,
+    explain: "هٰذَا = ini, وَالِدٌ = ayah."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "mcq",
+    text: `Kata ${arb("وَالِدَةٌ")} disebut isim muannats. Cirinya adalah …`,
+    options: ["Ada ta' marbuthah (ة) di akhirnya", "Tidak ada ta' marbuthah di akhirnya", "Kata kepemilikan"],
+    answer: 0,
+    explain: "Isim muannats ditandai ta' marbuthah (ة) di akhir kata: وَالِدَةٌ."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "mcq",
+    text: `Kata ${arb("مُعَلِّمٌ")} disebut isim mudzakkar. Cirinya adalah …`,
+    options: ["Tidak ada ta' marbuthah di akhirnya", "Ada ta' marbuthah (ة) di akhirnya", "Kata tanya"],
+    answer: 0,
+    explain: "Isim mudzakkar tidak ada ta' marbuthah di akhirnya: مُعَلِّمٌ. Muannatsnya مُعَلِّمَةٌ."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "mcq",
+    text: `Bentuk muannats (perempuan) dari ${arb("زَمِيْلٌ")} adalah …`,
+    options: [arb("زَمِيْلَةٌ"), arb("زَمِيْلِي"), arb("مُعَلِّمٌ")],
+    answer: 0,
+    explain: "Tambahkan ta' marbuthah (ة): زَمِيْلٌ → زَمِيْلَةٌ (teman perempuan)."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "mcq",
+    text: "Untuk menunjuk anak perempuan, kita memakai kata …",
+    options: [arb("هٰذِهِ"), arb("هٰذَا"), arb("مَنْ")],
+    answer: 0,
+    explain: "هٰذِهِ untuk muannats (perempuan), هٰذَا untuk mudzakkar (laki-laki)."
+  },
+  {
+    tag: "Bilangan Urut", type: "mcq",
+    text: `${arb("الْأَوَّلُ")} artinya …`,
+    options: ["Yang kesatu", "Yang kedua", "Yang kesepuluh"],
+    answer: 0,
+    explain: "الْأَوَّلُ (al awwalu) = yang kesatu/pertama untuk mudzakkar."
+  },
+  {
+    tag: "Bilangan Urut", type: "mcq",
+    text: `${arb("الْعَاشِرُ")} artinya …`,
+    options: ["Yang kesepuluh", "Yang kelima", "Yang kesatu"],
+    answer: 0,
+    explain: "الْعَاشِرُ (al 'aasyiru) = yang kesepuluh."
+  },
+  {
+    tag: "Bilangan Urut", type: "mcq",
+    text: "\"Yang ketiga\" untuk perempuan (muannats) dalam bahasa Arab adalah …",
+    options: [arb("الثَّالِثَةُ"), arb("الثَّالِثُ"), arb("الثَّانِيَةُ")],
+    answer: 0,
+    explain: "الثَّالِثُ untuk mudzakkar, الثَّالِثَةُ (ada ة) untuk muannats."
+  },
+  {
+    tag: "Bilangan Urut", type: "mcq",
+    text: `${arb("مَنِ الْأَوَّلُ؟")} artinya …`,
+    options: ["Siapa yang pertama?", "Apa ini?", "Siapa ini?"],
+    answer: 0,
+    explain: "مَنْ = siapa, الْأَوَّلُ = yang pertama."
+  },
+
+  /* ---------- B. PG kompleks: boleh memilih lebih dari satu ---------- */
+  {
+    tag: "Bilangan Urut", type: "mcqm",
+    text: "Yang termasuk bilangan urut mudzakkar adalah … (boleh memilih lebih dari satu)",
+    options: [arb("الثَّالِثُ"), arb("السَّابِعَةُ"), arb("الرَّابِعُ")],
+    answers: [0, 2],
+    explain: "الثَّالِثُ dan الرَّابِعُ tanpa ة (mudzakkar). السَّابِعَةُ ada ة, jadi muannats."
+  },
+  {
+    tag: "Bilangan Urut", type: "mcqm",
+    text: "Yang termasuk bilangan urut muannats adalah … (boleh memilih lebih dari satu)",
+    options: [arb("الْخَامِسُ"), arb("الْأُوْلَى"), arb("التَّاسِعَةُ")],
+    answers: [1, 2],
+    explain: "الْأُوْلَى (yang kesatu) dan التَّاسِعَةُ muannats. الْخَامِسُ mudzakkar."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "mcqm",
+    text: "Yang termasuk isim muannats adalah … (boleh memilih lebih dari satu)",
+    options: [arb("وَالِدَةٌ"), arb("اِبْنٌ"), arb("مُعَلِّمَةٌ")],
+    answers: [0, 2],
+    explain: "وَالِدَةٌ dan مُعَلِّمَةٌ ada ta' marbuthah (ة). اِبْنٌ mudzakkar."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "mcqm",
+    text: "Yang termasuk isim mudzakkar adalah … (boleh memilih lebih dari satu)",
+    options: [arb("زَمِيْلٌ"), arb("زَمِيْلَةٌ"), arb("وَالِدٌ")],
+    answers: [0, 2],
+    explain: "زَمِيْلٌ dan وَالِدٌ tanpa ة (mudzakkar). زَمِيْلَةٌ muannats."
+  },
+  {
+    tag: "Kata Tanya", type: "mcqm",
+    text: "Yang termasuk kata tanya adalah … (boleh memilih lebih dari satu)",
+    options: [arb("مَنْ"), arb("هٰذَا"), arb("مَا")],
+    answers: [0, 2],
+    explain: "مَنْ (siapa) dan مَا (apa) kata tanya. هٰذَا artinya ini."
+  },
+  {
+    tag: "Arti Kalimat", type: "mcqm",
+    text: "Kalimat yang menunjuk perempuan (muannats) adalah … (boleh memilih lebih dari satu)",
+    options: [arb("هٰذِهِ مُعَلِّمَةٌ"), arb("هٰذَا اِبْنٌ"), arb("هٰذِهِ وَالِدَةٌ")],
+    answers: [0, 2],
+    explain: "هٰذِهِ dipakai untuk muannats: هٰذِهِ مُعَلِّمَةٌ, هٰذِهِ وَالِدَةٌ."
+  },
+
+  /* ---------- C. Menjodohkan ---------- */
+  {
+    tag: "Mudzakkar & Muannats", type: "match",
+    text: "Hubungkan mufradat dengan jenisnya: mudzakkar atau muannats!",
+    pairs: [
+      { a: arb("اِبْنٌ"), b: "Mudzakkar" },
+      { a: arb("مُعَلِّمَةٌ"), b: "Muannats" },
+      { a: arb("زَمِيْلٌ"), b: "Mudzakkar" }
+    ],
+    explain: "Ada ة di akhir → muannats (مُعَلِّمَةٌ). Tanpa ة → mudzakkar (اِبْنٌ, زَمِيْلٌ)."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "match",
+    text: "Hubungkan mufradat dengan jenisnya: mudzakkar atau muannats!",
+    pairs: [
+      { a: arb("وَالِدَةٌ"), b: "Muannats" },
+      { a: arb("وَالِدٌ"), b: "Mudzakkar" },
+      { a: arb("زَمِيْلَةٌ"), b: "Muannats" }
+    ],
+    explain: "وَالِدَةٌ dan زَمِيْلَةٌ ada ة (muannats); وَالِدٌ tanpa ة (mudzakkar)."
+  },
+  {
+    tag: "Bilangan Urut", type: "match",
+    text: "Hubungkan kosa kata dengan artinya!",
+    pairs: [
+      { a: `${arb("الْأَوَّلُ")} (al awwalu)`, b: "Yang kesatu" },
+      { a: `${arb("الْخَامِسُ")} (al khoomisu)`, b: "Yang kelima" },
+      { a: `${arb("الْعَاشِرُ")} (al 'aasyiru)`, b: "Yang kesepuluh" }
+    ],
+    explain: "الْأَوَّلُ yang kesatu, الْخَامِسُ yang kelima, الْعَاشِرُ yang kesepuluh."
+  },
+  {
+    tag: "Bilangan Urut", type: "match",
+    text: "Hubungkan kosa kata dengan artinya!",
+    pairs: [
+      { a: arb("الثَّانِيَةُ"), b: "Yang kedua" },
+      { a: arb("الرَّابِعَةُ"), b: "Yang keempat" },
+      { a: arb("التَّاسِعَةُ"), b: "Yang kesembilan" }
+    ],
+    explain: "الثَّانِيَةُ yang kedua, الرَّابِعَةُ yang keempat, التَّاسِعَةُ yang kesembilan."
+  },
+  {
+    tag: "Arti Kalimat", type: "match",
+    text: "Hubungkan kalimat dengan artinya!",
+    pairs: [
+      { a: arb("مَنْ هٰذَا؟"), b: "Siapa ini?" },
+      { a: arb("مَا هٰذَا؟"), b: "Apa ini?" },
+      { a: arb("هٰذَا مُعَلِّمٌ"), b: "Ini guru" }
+    ],
+    explain: "مَنْ = siapa, مَا = apa, هٰذَا = ini, مُعَلِّمٌ = guru."
+  },
+  {
+    tag: "Arti Kalimat", type: "match",
+    text: "Hubungkan mufradat dengan artinya!",
+    pairs: [
+      { a: arb("وَالِدٌ"), b: "Ayah" },
+      { a: arb("وَالِدَةٌ"), b: "Ibu" },
+      { a: arb("اِبْنٌ"), b: "Anak laki-laki" }
+    ],
+    explain: "وَالِدٌ ayah, وَالِدَةٌ ibu, اِبْنٌ anak laki-laki."
+  },
+
+  /* ---------- D. Isian ---------- */
+  {
+    tag: "Bilangan Urut", type: "text",
+    text: `"Yang kesatu" untuk muannats adalah ${arb("الْأُوْلَى")} (al uulaa). Dalam bentuk mudzakkar ditulis …`,
+    answers: ["al awwalu", "al awwal", "awwalu", "awwal", "al awalu", "al awal", "الأول"],
+    explain: "Mudzakkar: الْأَوَّلُ (al awwalu). Muannats: الْأُوْلَى (al uulaa)."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "text",
+    text: "Isim mudzakkar adalah mufradat yang di ujungnya tidak ada ta' marbuthah. Isim muannats adalah mufradat yang di ujungnya … ta' marbuthah.",
+    answers: ["ada", "ada ta marbuthah", "ada ta marbuthoh", "ada ta marbutah", "ada ta marbutoh", "terdapat", "ada ة"],
+    explain: "Isim muannats ada ta' marbuthah (ة) di ujungnya, misalnya وَالِدَةٌ."
+  },
+  {
+    tag: "Kata Tanya", type: "text",
+    text: `Kata tanya ${arb("مَنْ هٰذَا")} (man haadzaa) untuk manusia, sedangkan kata tanya untuk benda adalah …`,
+    answers: ["mā hādzā", "ma hadza", "maa haadzaa", "ma haadza", "maa hadza", "ma hadzaa", "ma haza", "ma hadha",
+      "ma", "maa", "ma hadzihi", "maa haadzihi", "مَا هٰذَا", "ما"],
+    explain: "مَا هٰذَا (mā hādzā) = apa ini? dipakai untuk benda."
+  },
+  {
+    tag: "Kata Tanya", type: "text",
+    text: `Kata tanya ${arb("مَنْ")} artinya …`,
+    answers: ["siapa"],
+    explain: "مَنْ = siapa, مَا = apa."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "text",
+    text: `Untuk menunjuk orang atau benda perempuan (muannats), kita memakai ${arb("هٰذَا")} (hādzā) atau ${arb("هٰذِهِ")} (hādzihi)? Jawab: …`,
+    answers: ["hādzihi", "hadzihi", "haadzihi", "hadihi", "hazihi", "hadhihi", "هذه"],
+    explain: "هٰذِهِ (hādzihi) untuk muannats, هٰذَا (hādzā) untuk mudzakkar."
+  },
+  {
+    tag: "Bilangan Urut", type: "text",
+    text: `${arb("الثَّالِثُ")} artinya yang ke… (tulis angkanya atau hurufnya)`,
+    answers: ["tiga", "3", "ketiga", "ke3", "ke tiga"],
+    explain: "الثَّالِثُ = yang ketiga."
+  },
+  {
+    tag: "Bilangan Urut", type: "text",
+    text: `${arb("الْعَاشِرَةُ")} artinya yang ke… (tulis angkanya atau hurufnya)`,
+    answers: ["sepuluh", "10", "kesepuluh", "ke10", "ke sepuluh"],
+    explain: "الْعَاشِرَةُ (al 'aasyirotu) = yang kesepuluh, untuk muannats."
+  },
+  {
+    tag: "Arti Kalimat", type: "text",
+    text: `${arb("اِبْنٌ")} artinya anak laki-laki, sedangkan ${arb("اِبْنَةٌ")} artinya anak …`,
+    answers: ["perempuan", "wanita", "anak perempuan"],
+    explain: "اِبْنَةٌ = anak perempuan (ada ة, muannats)."
+  },
+
+  /* ---------- E. Uraian ---------- */
+  {
+    tag: "Mudzakkar & Muannats", type: "essay",
+    text: "Apa perbedaan isim mudzakkar dengan isim muannats? Jelaskan!",
+    kunci: [["tidak ada", "tanpa", "laki"], ["perempuan", "wanita", "ada ta", "marbuth", "marbut"]],
+    model: "Isim mudzakkar (laki-laki) di ujungnya tidak ada ta' marbuthah, sedangkan isim muannats (perempuan) di ujungnya ada ta' marbuthah (ة).",
+    explain: "Contoh: وَالِدٌ (mudzakkar) dan وَالِدَةٌ (muannats)."
+  },
+  {
+    tag: "Bilangan Urut", type: "essay",
+    text: `Apa perbedaan ${arb("الْأَوَّلُ")} sampai ${arb("الْعَاشِرُ")} (al awwalu sampai al 'aasyiru) dengan ${arb("الْأُوْلَى")} sampai ${arb("الْعَاشِرَةُ")} (al uulaa sampai al 'aasyirotu)?`,
+    kunci: [["tidak ada", "tanpa", "laki", "mudzakar", "mudzakkar"], ["perempuan", "wanita", "ada ta", "marbuth", "marbut", "muannats", "muanats"]],
+    model: "Al awwalu sampai al 'aasyiru untuk mudzakkar (laki-laki), tidak ada ta' marbuthah. Al uulaa sampai al 'aasyirotu untuk muannats (perempuan), ada ta' marbuthah.",
+    explain: "الْعَاشِرُ (mudzakkar) dan الْعَاشِرَةُ (muannats) dibedakan oleh ة di akhirnya."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "essay",
+    text: "Tulislah 1 kosa kata mudzakkar dan 1 kosa kata muannats! (boleh huruf Arab atau latin)",
+    kunci: [KATA_MUDZAKKAR, KATA_MUANNATS],
+    model: "Mudzakkar: وَالِدٌ (walidun). Muannats: وَالِدَةٌ (walidatun).",
+    explain: "Mudzakkar misalnya وَالِدٌ, اِبْنٌ, زَمِيْلٌ, مُعَلِّمٌ. Muannats misalnya وَالِدَةٌ, اِبْنَةٌ, زَمِيْلَةٌ, مُعَلِّمَةٌ."
+  },
+  {
+    tag: "Kata Tanya", type: "essay",
+    text: `Kapan kita memakai ${arb("مَنْ هٰذَا؟")} dan kapan memakai ${arb("مَا هٰذَا؟")}?`,
+    kunci: [["orang", "manusia", "laki"], ["benda", "barang"]],
+    model: "مَنْ هٰذَا؟ untuk menanyakan orang (manusia), مَا هٰذَا؟ untuk menanyakan benda.",
+    explain: "مَنْ = siapa (orang), مَا = apa (benda)."
+  },
+  {
+    tag: "Arti Kalimat", type: "essay",
+    text: `Terjemahkan ke bahasa Indonesia: ${arb("هٰذِهِ مُعَلِّمَةٌ")}`,
+    kunci: [["ini"], ["guru", "ustadzah", "bu guru"]],
+    model: "Ini guru perempuan.",
+    explain: "هٰذِهِ = ini (perempuan), مُعَلِّمَةٌ = guru perempuan."
+  },
+  {
+    tag: "Mudzakkar & Muannats", type: "essay",
+    text: `Kapan kita memakai ${arb("هٰذَا")} dan kapan memakai ${arb("هٰذِهِ")}?`,
+    kunci: [["laki", "mudzakkar", "mudzakar"], ["perempuan", "wanita", "muannats", "muanats"]],
+    model: "هٰذَا untuk laki-laki atau isim mudzakkar, هٰذِهِ untuk perempuan atau isim muannats.",
+    explain: "هٰذَا dan هٰذِهِ sama-sama berarti \"ini\"."
+  }
+];

@@ -887,6 +887,7 @@ body{
   width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;
   font-family:var(--font-fun);font-size:15px;background:var(--panel);border:2px solid var(--line);color:var(--ink-soft)
 }
+.opt-letter.ar{font-size:19px;line-height:1;padding-bottom:4px}
 .opt.lettered.sel .opt-letter{background:var(--blue);border-color:var(--blue);color:#fff}
 .opt.lettered.ok .opt-letter{background:var(--green);border-color:var(--green);color:#fff}
 .opt.lettered.no .opt-letter{background:var(--red);border-color:var(--red);color:#fff}

@@ -710,8 +710,10 @@ function renderMcq(stage, q) {
   // bank soal menulis jawaban benar di urutan pertama, jadi tampilannya diacak;
   // data-i tetap menyimpan indeks asli supaya q.answer tidak berubah
   // pada ujian pilihan diberi huruf A, B, C, D seperti lembar soal
+  // (ujian Bahasa Arab memakai huruf أ ب ج د)
+  const huruf = S.exam && S.subject.ujian.huruf === "arab" ? "أبجده" : "ABCDE";
   const opts = shuffle(q.options.map((_, i) => i)).map((i, k) => S.exam
-    ? `<button class="opt lettered" data-i="${i}"><span class="opt-letter">${"ABCDE"[k]}</span><span>${q.options[i]}</span></button>`
+    ? `<button class="opt lettered" data-i="${i}"><span class="opt-letter${huruf === "ABCDE" ? "" : " ar"}">${huruf[k]}</span><span>${q.options[i]}</span></button>`
     : `<button class="opt" data-i="${i}">${q.options[i]}</button>`).join("");
   stage.innerHTML = `
     ${renderVisual(q.visual)}
@@ -789,17 +791,26 @@ function renderEssay(stage, q) {
   setTimeout(() => input.focus(), 50);
 }
 
+/* Kunci berawalan "=" harus sama persis dengan salah satu kata jawaban
+   (dipakai bila satu kunci adalah bagian dari kata lain, mis. والد
+   dan والدة); kunci lain cukup termuat di dalam jawaban. */
 function essayOk(q, jawaban) {
   const isi = normAns(jawaban);
-  const cocok = q.kunci.filter((grup) => grup.some((k) => isi.includes(normAns(k)))).length;
+  const kata = String(jawaban).split(/[\s,.;:!?()\/–-]+/).map(normAns).filter(Boolean);
+  const kena = (k) => k.startsWith("=") ? kata.includes(normAns(k.slice(1))) : isi.includes(normAns(k));
+  const cocok = q.kunci.filter((grup) => grup.some(kena)).length;
   return cocok >= (q.min || q.kunci.length);
 }
 
 /* Jawaban isian dibandingkan tanpa membedakan huruf besar-kecil,
-   spasi, tanda baca, dan tanda panjang (ā, ḥ, ẓ, dan sejenisnya). */
+   spasi, tanda baca, dan tanda panjang (ā, ḥ, ẓ, dan sejenisnya).
+   Huruf Arab tetap dihitung, tetapi harakat diabaikan dan bentuk
+   alif, ya, serta ta marbuthah disamakan. */
 function normAns(s) {
-  return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase().replace(/[^a-z0-9]/g, "");
+  return String(s).replace(/[ًٰ-ٟـ]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9ء-ي]/g, "");
 }
 
 /* ---------- tipe: compare ---------- */
@@ -990,7 +1001,9 @@ function renderMatch(stage, q) {
       return;
     }
 
-    if (sel.dataset.v === card.dataset.v) {
+    // pasangan dengan jawaban kanan yang sama (mis. dua kata "Mudzakkar")
+    // boleh ditukar, jadi yang dibandingkan isi kanannya
+    if (P[+sel.dataset.v].kanan === P[+card.dataset.v].kanan) {
       sel.classList.remove("sel");
       sel.classList.add("done");
       card.classList.add("done");
@@ -1076,7 +1089,8 @@ function checkAnswer() {
   }
 
   if (q.type === "match") {
-    ok = S.answer.done && S.answer.errors <= 1;
+    // latihan memberi kelonggaran satu kali salah pasang; ujian tidak
+    ok = S.answer.done && S.answer.errors <= (S.exam ? 0 : 1);
   }
 
   if (q.type === "mcqm") {
@@ -1408,7 +1422,7 @@ function openExam(subj) {
   $("#exam-title").textContent = `${subj.ico} ${subj.nm}`;
   const kom = subj.ujian.komposisi;
   const rincian = kom
-    ? BENTUK.filter((b) => kom[b.id]).map((b) =>
+    ? bagianUjian(subj.ujian).map((b) =>
         `<span class="chip">${b.label}: ${kom[b.id]} soal</span>`).join("")
     : "";
   $("#exam-info").innerHTML = `
@@ -1420,17 +1434,28 @@ function openExam(subj) {
   show("screen-exam");
 }
 
-/* Bentuk soal ujian, sesuai urutan lembar soal: A. PG, B. PG
-   Kompleks, C. Isian, D. Essay. Isian mencakup isian kata dan angka. */
+/* Bentuk soal ujian, sesuai urutan lembar soal: PG, PG Kompleks,
+   Menjodohkan, Isian, Essay. Isian mencakup isian kata dan angka.
+   Huruf bagian (A, B, C, ...) diberikan menurut bentuk yang dipakai
+   ujian itu; ujian boleh mengganti nama bentuk lewat ujian.nama. */
 const BENTUK = [
-  { id: "pg", label: "A. Pilihan Ganda", types: ["mcq"] },
-  { id: "pgk", label: "B. PG Kompleks", types: ["mcqm"] },
-  { id: "isian", label: "C. Isian", types: ["text", "fill"] },
-  { id: "essay", label: "D. Essay", types: ["essay"] }
+  { id: "pg", label: "Pilihan Ganda", types: ["mcq"] },
+  { id: "pgk", label: "PG Kompleks", types: ["mcqm"] },
+  { id: "jodoh", label: "Menjodohkan", types: ["match"] },
+  { id: "isian", label: "Isian", types: ["text", "fill"] },
+  { id: "essay", label: "Essay", types: ["essay"] }
 ];
 
+function bagianUjian(ujian) {
+  const kom = ujian.komposisi || {};
+  const nama = ujian.nama || {};
+  return BENTUK.filter((b) => kom[b.id]).map((b, i) =>
+    ({ ...b, label: `${"ABCDEFG"[i]}. ${nama[b.id] || b.label}` }));
+}
+
 function bentukSoal(q) {
-  return BENTUK.find((b) => b.types.includes(q.type)) || { id: "lain", label: "Soal" };
+  return bagianUjian(S.subject.ujian).find((b) => b.types.includes(q.type))
+    || { id: "lain", label: "Soal" };
 }
 
 /* Menyusun soal ujian. Bila ujian punya "komposisi", jumlah tiap
@@ -1475,6 +1500,8 @@ function answerText(q, ans) {
   if (q.type === "fill") return ans.join(" ");
   if (q.type === "text" || q.type === "essay") return escapeHtml(ans);
   if (q.type === "order") return ans.join(" → ");
+  if (q.type === "match") return !ans.done ? "—"
+    : ans.errors ? `${ans.errors} kali salah memasangkan` : "Semua pasangan tepat";
   return "—";
 }
 
@@ -1485,6 +1512,8 @@ function correctText(q) {
   if (q.type === "text") return escapeHtml(q.answers[0]);
   if (q.type === "essay") return escapeHtml(q.model);
   if (q.type === "order") return (q.answer || []).join(" → ");
+  if (q.type === "match") return q.pairs.map((p) =>
+    `${p.a !== undefined ? p.a : p.num} = ${p.b !== undefined ? p.b : p.name}`).join(" · ");
   return "";
 }
 
@@ -1507,7 +1536,9 @@ function examRecord(ok) {
     showFeedback(true, puji[Math.floor(Math.random() * puji.length)], "", essay
       ? `<span class="fb-line">Jawabanmu sudah memuat inti jawaban yang benar.</span>
          <span class="fb-line">Contoh jawaban lengkap: <b class="fb-key">${correctText(q)}</b></span>${jelas}`
-      : `<span class="fb-line">Jawabanmu <b>${given}</b> sudah benar.</span>${jelas}`);
+      : q.type === "match"
+        ? `<span class="fb-line">Semua pasangan sudah tepat.</span>${jelas}`
+        : `<span class="fb-line">Jawabanmu <b>${given}</b> sudah benar.</span>${jelas}`);
   } else {
     Sfx.wrong();
     failShake();
