@@ -937,3 +937,24 @@ body{
 #topic-list .subject-meta{font-size:10.5px;margin-top:1px}
 #topic-list .subject-go{font-size:16px}
 .topic-wrap .topic-rank{max-width:420px}
+
+/* ---------- Beranda ringkas: semua tombol terlihat tanpa scroll ---------- */
+.home-wrap{padding:14px 18px}
+.home-inner{gap:8px}
+.home-wrap .mascot-stage{zoom:.72;margin-bottom:0}
+.home-wrap .app-title{font-size:34px}
+.home-wrap .app-sub{margin:4px 0 0;font-size:13px}
+.home-wrap .chip-row{display:none}
+.home-wrap .subject-label,.home-wrap #subject-list{max-width:420px}
+.home-wrap .subject-label{margin-top:6px}
+#subject-list{gap:8px}
+#subject-list .subject{
+  flex-direction:row;align-items:center;text-align:left;gap:8px;padding:9px 10px;
+  border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.18)
+}
+#subject-list .subject:active{transform:translateY(4px);box-shadow:none}
+#subject-list .subject-ico{width:36px;height:36px;font-size:20px;border-radius:10px}
+#subject-list .subject-txt{align-items:flex-start}
+#subject-list .subject-nm{font-size:15px;line-height:1.1}
+#subject-list .subject-meta{font-size:10px}
+.home-wrap #btn-rank{max-width:420px;padding-top:10px;padding-bottom:10px}
