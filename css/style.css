@@ -926,3 +926,14 @@ body{
 .opt .prep.mini{zoom:.6;margin:0 auto}
 .opt .pic + .pic,.mcard .pic + .pic{display:inline-block}
 .mcard .pic{display:inline-block}
+
+/* ---------- Daftar bab: tombol ringkas memanjang, muat satu layar ---------- */
+.topic-wrap .subject-list#topic-list{max-width:420px;gap:8px}
+#topic-list .subject{padding:9px 12px;gap:10px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+#topic-list .subject:active{transform:translateY(4px);box-shadow:none}
+#topic-list .subject-ico{width:34px;height:34px;font-size:19px;border-radius:10px}
+#topic-list .subject-nm{font-size:16px;line-height:1.15}
+#topic-list .subject-ds{display:none}
+#topic-list .subject-meta{font-size:10.5px;margin-top:1px}
+#topic-list .subject-go{font-size:16px}
+.topic-wrap .topic-rank{max-width:420px}

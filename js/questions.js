@@ -240,7 +240,7 @@ function buildSubjects() {
           ico: "🏆",
           nm: "Ujian ASAS I",
           ds: "Bab 1–5: pilih jawaban, tulis nama gambar, dan tulis kalimat",
-          warna: "asas pink",   // kartu glossy berwarna pink
+          warna: "asas kuning",   // kartu glossy berwarna kuning
           ujian: {
             soal: 20,
             komposisi: { pg: 6, isian: 7, essay: 7 },
