@@ -117,6 +117,8 @@ body{
 .subject.orange:active{box-shadow:0 0 0 #cc7800}
 .subject.teal{background:#00cd9c;box-shadow:0 5px 0 #009d78}
 .subject.teal:active{box-shadow:0 0 0 #009d78}
+.subject.pink{background:#ff6fa5;box-shadow:0 5px 0 #d64680}
+.subject.pink:active{box-shadow:0 0 0 #d64680}
 .subject-ico{
   width:48px;height:48px;flex:none;border-radius:14px;background:rgba(255,255,255,.25);
   display:grid;place-items:center;font-size:26px
@@ -892,3 +894,27 @@ body{
 .opt.lettered.ok .opt-letter{background:var(--green);border-color:var(--green);color:#fff}
 .opt.lettered.no .opt-letter{background:var(--red);border-color:var(--red);color:#fff}
 .essay-ans{resize:vertical;min-height:110px;font-size:16px;line-height:1.45}
+
+/* ---------- Bahasa Inggris: gambar soal ---------- */
+.pics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px 0 10px}
+.pic-card{margin:0;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:4px}
+.pic-card > img{width:86px;height:86px}
+.pic-card > img + img{margin-top:-4px}
+.pic-card:has(img + img){flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:220px}
+.pic-card:has(img + img) > img{width:72px;height:72px}
+.pic-card figcaption{width:100%;text-align:center;font-weight:800;font-size:14px;color:var(--ink-soft)}
+.pic{width:56px;height:56px;display:block;margin:0 auto;pointer-events:none}
+.mcard .pic{width:44px;height:44px}
+.prep{position:relative;width:200px;height:170px;margin:4px auto 12px}
+.prep img{position:absolute;pointer-events:none}
+.prep-t{left:30px;bottom:0;width:140px;height:140px}
+.prep-b{width:56px;height:56px;left:72px}
+.prep.at-table.prep-on .prep-b{bottom:87px}
+.prep.at-table.prep-under .prep-b{bottom:2px}
+.prep.prep-in .prep-t{z-index:2}
+.prep.prep-in .prep-b{bottom:92px;z-index:1}
+.prep.at-box.prep-on .prep-b{bottom:118px}
+.opt .prep.mini{zoom:.6;margin:0 auto}
+.opt .pic + .pic,.mcard .pic + .pic{display:inline-block}
+.mcard .pic{display:inline-block}

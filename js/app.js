@@ -362,6 +362,27 @@ function renderVisual(v) {
     </div>`;
   }
 
+  /* Gambar dari img/en (Bahasa Inggris). Tiap item boleh berupa nama
+     berkas atau { n, cap }; "a+b" menampilkan dua gambar berdampingan
+     dalam satu kartu, misalnya kakek+nenek = grandparents. */
+  if (v.kind === "pics") {
+    return `<div class="pics">${v.items.map((it) => {
+      const o = typeof it === "string" ? { n: it } : it;
+      return `<figure class="pic-card">${o.n.split("+").map((n) =>
+        `<img src="img/en/${n}.svg" alt="" draggable="false">`).join("")}
+        ${o.cap ? `<figcaption>${o.cap}</figcaption>` : ""}</figure>`;
+    }).join("")}</div>`;
+  }
+
+  /* Letak benda (in / on / under): benda diletakkan di dalam, di atas,
+     atau di bawah tempatnya (table, box, basket). */
+  if (v.kind === "prep") {
+    return `<div class="prep prep-${v.pos} at-${v.tempat}">
+      <img class="prep-t" src="img/en/${v.tempat}.svg" alt="" draggable="false">
+      <img class="prep-b" src="img/en/${v.benda}.svg" alt="" draggable="false">
+    </div>`;
+  }
+
   if (v.kind === "story") {
     return `<div class="story">
       ${v.title ? `<div class="story-title">${v.title}</div>` : ""}
@@ -971,6 +992,7 @@ function renderMatch(stage, q) {
   const kanan = [...P].sort(() => Math.random() - 0.5);
 
   stage.innerHTML = `
+    ${renderVisual(q.visual)}
     <div class="match-grid">
       <div class="mcol">${kiri.map((p) =>
         `<div class="mcard ${p.angka ? "num" : ""}" data-side="kiri" data-v="${p.i}"

@@ -144,3 +144,10 @@ Menyetel efek ada di `js/app.js`:
   berkas audio. Aplikasi berjalan tanpa musik latar.
 - XP terbaik disimpan di `localStorage` (`pb_best`).
 - Bisa dimainkan dengan sentuhan maupun papan ketik (angka, Backspace, Enter).
+
+## Gambar soal Bahasa Inggris
+
+Gambar di `img/en` sebagian besar berasal dari [Twemoji](https://github.com/jdecked/twemoji)
+(© Twitter/X dan kontributor, lisensi [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Gambar belt, sweater, towel, sink, mat, fan, table, sit, board, bookcase, cupboard,
+armchair, rug, pencilcase, dan bottle digambar sendiri dengan gaya yang sama.

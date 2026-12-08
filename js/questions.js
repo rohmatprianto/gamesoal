@@ -195,6 +195,47 @@ function buildSubjects() {
       ]
     },
     {
+      // Bahasa Inggris: 5 bab sesuai kisi-kisi dan buku paket Unit 1–5,
+      // soal bergambar (img/en), dengan tingkat easy/normal/hard
+      id: "grup-inggris",
+      ico: "🔤",
+      nm: "Bahasa Inggris",
+      ds: "Perkenalan, perintah di kelas, keluarga, pakaian, dan benda di rumah",
+      warna: "pink",
+      sub: [
+        {
+          id: "inggris1", ico: "👋", nm: "Bab 1 · Greeting & Self Introduction",
+          ds: "Sapaan, nama, umur, dan tempat tinggal",
+          waktu: { easy: 60, normal: 60, hard: 75 },
+          bank: SOAL_INGGRIS1, materi: MATERI_INGGRIS1
+        },
+        {
+          id: "inggris2", ico: "🚪", nm: "Bab 2 · Classroom Commands",
+          ds: "open, close, sit down, stand up, write, read, put",
+          waktu: { easy: 60, normal: 60, hard: 75 },
+          bank: SOAL_INGGRIS2, materi: MATERI_INGGRIS2
+        },
+        {
+          id: "inggris3", ico: "👨‍👩‍👧", nm: "Bab 3 · Family & Possessive Pronoun",
+          ds: "Anggota keluarga dan mine, yours, his, hers, ours, theirs",
+          waktu: { easy: 60, normal: 60, hard: 75 },
+          bank: SOAL_INGGRIS3, materi: MATERI_INGGRIS3
+        },
+        {
+          id: "inggris4", ico: "👟", nm: "Bab 4 · Clothes",
+          ds: "Nama pakaian dan He/She is wearing ...",
+          waktu: { easy: 60, normal: 60, hard: 75 },
+          bank: SOAL_INGGRIS4, materi: MATERI_INGGRIS4
+        },
+        {
+          id: "inggris5", ico: "🛁", nm: "Bab 5 · Bathroom & Living Room",
+          ds: "Benda di kamar mandi dan ruang tamu, in, on, under",
+          waktu: { easy: 60, normal: 60, hard: 75 },
+          bank: SOAL_INGGRIS5, materi: MATERI_INGGRIS5
+        }
+      ]
+    },
+    {
       // Bahasa Arab mengikuti resume pelajaran kelas 2 (4 bab)
       id: "grup-arab",
       ico: "🕋",
