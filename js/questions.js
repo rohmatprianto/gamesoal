@@ -200,7 +200,7 @@ function buildSubjects() {
       id: "grup-inggris",
       ico: "🔤",
       nm: "Bahasa Inggris",
-      ds: "Perkenalan, perintah di kelas, keluarga, pakaian, dan benda di rumah",
+      ds: "Perkenalan, perintah di kelas, keluarga, pakaian, benda di rumah, dan Ujian ASAS",
       warna: "pink",
       sub: [
         {
@@ -232,6 +232,22 @@ function buildSubjects() {
           ds: "Benda di kamar mandi dan ruang tamu, in, on, under",
           waktu: { easy: 60, normal: 60, hard: 75 },
           bank: SOAL_INGGRIS5, materi: MATERI_INGGRIS5
+        },
+        {
+          // ujian: mengikuti contoh lembar ASAS Bahasa Inggris (20 soal acak,
+          // tanpa tingkat dan waktu, nilai maksimal 100)
+          id: "inggris-asas1",
+          ico: "🏆",
+          nm: "Ujian ASAS I",
+          ds: "Bab 1–5: pilih jawaban, tulis nama gambar, dan tulis kalimat",
+          warna: "asas pink",   // kartu glossy berwarna pink
+          ujian: {
+            soal: 20,
+            komposisi: { pg: 6, isian: 7, essay: 7 },
+            nama: { pg: "Choose the Answer", isian: "Write the Name", essay: "Write the Sentence" }
+          },
+          bank: SOAL_INGGRIS_ASAS,
+          materi: MATERI_INGGRIS_ASAS
         }
       ]
     },

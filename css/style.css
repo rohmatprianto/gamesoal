@@ -780,6 +780,14 @@ body{
 .subject.asas.oranye:active{box-shadow:0 0 0 #b35900}
 .rank-card.asas.oranye{border-color:#ffc27a;background:linear-gradient(180deg,#fff3e3,#fff 60%)}
 
+/* varian pink glossy (Ujian ASAS Bahasa Inggris) */
+.subject.asas.pink{
+  background:linear-gradient(160deg,#ffa3c6 0%,#ff5c97 40%,#e0306f 100%);
+  box-shadow:0 5px 0 #b51f57,0 8px 18px rgba(224,48,111,.38)
+}
+.subject.asas.pink:active{box-shadow:0 0 0 #b51f57}
+.rank-card.asas.pink{border-color:#ff9cc2;background:linear-gradient(180deg,#fff0f6,#fff 60%)}
+
 /* dialog berbahasa Arab di kartu cerita */
 .story .ar{font-size:1.3em;line-height:1.6}
 

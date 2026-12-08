@@ -1789,3 +1789,305 @@ const SOAL_INGGRIS5 = [
     explain: "There is some fruit on the table."
   }
 ];
+
+/* ============================================================
+   UJIAN ASAS — mengikuti contoh lembar ASAS Bahasa Inggris:
+   - pilih his/theirs, mine/ours, ... berdasarkan gambar
+   - menulis nama pakaian/benda dari gambar
+   - menjawab data diri, membuat kalimat perintah dari kata
+     (close, take, ...), dan menjelaskan letak benda (in/on/under)
+   Satu ujian 20 soal acak; tag = bab, supaya setiap bagian
+   kebagian soal dari bab yang berbeda.
+   ============================================================ */
+const MATERI_INGGRIS_ASAS = [
+  { ico: "👋", nm: "Greeting & Introduction", ds: "What is your name? What is your age? Where do you live?" },
+  { ico: "🚪", nm: "Classroom Commands", ds: "Close the door, please! Read your book, please!" },
+  { ico: "👨‍👩‍👧", nm: "Family & Possessive", ds: "grandfather ... daughter; mine, yours, his, hers, its, ours, theirs" },
+  { ico: "👟", nm: "Clothes", ds: "cap, flip-flops, boots, belt, sweater, blouse, sneakers, handbag, hat" },
+  { ico: "🛁", nm: "Bathroom & Living Room", ds: "bath, shower, towel, mirror, sink, mat, soap, clock, fan, table; in, on, under" }
+];
+
+const A1 = "Greeting & Introduction", A2 = "Classroom Commands", A3 = "Family & Possessive",
+  A4 = "Clothes", A5 = "Bathroom & Living Room";
+
+/* menulis nama benda dari gambar (bagian isian ujian) */
+const namaBenda = (tag, n, kata, arti, lain = []) => ({
+  tag, type: "text",
+  text: "Write the name of this picture.",
+  visual: gbr(n),
+  answers: [kata, ...lain],
+  explain: `${kata[0].toUpperCase() + kata.slice(1)} artinya ${arti}.`
+});
+
+/* membuat kalimat perintah dari satu kata */
+const kalimatPerintah = (kata, benda, model) => ({
+  tag: A2, type: "essay",
+  text: `Write a sentence using the word <b>${kata}</b>.<br><small>Example: read = Read your book, please!</small>`,
+  kunci: [[kata], benda],
+  model,
+  explain: `Kalimat perintah memakai kata ${kata} di depan, misalnya: ${model}`
+});
+
+/* menjelaskan letak benda dari gambar */
+const jelaskanLetak = (benda, nama, pos, tempat) => ({
+  tag: A5, type: "essay",
+  text: `Describe the preposition based on the picture. (<b>${nama}</b>)<br><small>Example: the toys are on the table.</small>`,
+  visual: letak(benda, pos, tempat),
+  kunci: [[nama], ["=" + pos], [tempat]],
+  model: `The ${nama} is ${pos} the ${tempat}.`,
+  explain: `${pos === "on" ? "On = di atas" : pos === "in" ? "In = di dalam" : "Under = di bawah"}. The ${nama} is ${pos} the ${tempat}.`
+});
+
+const SOAL_INGGRIS_ASAS = [
+  /* ---------- A. Pilihan: pilih kata yang tepat ---------- */
+  {
+    tag: A3, type: "mcq",
+    text: "The red bag is ... ",
+    visual: gbr("boy+bag"),
+    options: ["his", "theirs"], answer: 0,
+    explain: "Satu anak laki-laki (he) → his. The red bag is his."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "Two friends ride their bike together. The bike is ...",
+    visual: gbr("boy+girl", "bike"),
+    options: ["ours", "mine"], answer: 0,
+    explain: "Kami berdua (we) → ours. The bike is ours."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "Father and mother have a new house. The new house is ...",
+    visual: gbr("man+woman", "house"),
+    options: ["theirs", "its"], answer: 0,
+    explain: "Mereka (they) → theirs. The new house is theirs."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "The cat has a fish. The fish is ...",
+    visual: gbr("cat+fish"),
+    options: ["its", "theirs"], answer: 0,
+    explain: "Kucing (it) → its. The fish is its."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "The teddy bear is ...",
+    visual: gbr("girl+teddy"),
+    options: ["hers", "his"], answer: 0,
+    explain: "Anak perempuan (she) → hers. The teddy bear is hers."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "I have a robot. The robot is ...",
+    visual: gbr("robot"),
+    options: ["mine", "yours"], answer: 0,
+    explain: "Saya (I) → mine. The robot is mine."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "My father's brother is my ...",
+    options: ["uncle", "cousin", "grandfather"], answer: 0,
+    explain: "Saudara laki-laki ayah = paman = uncle."
+  },
+  {
+    tag: A3, type: "mcq",
+    text: "Who are they?",
+    visual: gbr("grandfather+grandmother"),
+    options: ["grandparents", "parents", "cousins"], answer: 0,
+    explain: "Kakek dan nenek = grandparents."
+  },
+  {
+    tag: A1, type: "mcq",
+    text: "\"What is your age?\" The answer is ...",
+    options: ["I am seven years old.", "My name is Eva.", "I live on Grace Street."], answer: 0,
+    explain: "Age = umur. Dijawab I am ... years old."
+  },
+  {
+    tag: A1, type: "mcq",
+    text: "\"Where do you live?\" The answer is ...",
+    options: ["I live in Jakarta.", "I am eight years old.", "My name is Bilal."], answer: 0,
+    explain: "Where do you live? dijawab I live in/at/on ..."
+  },
+  {
+    tag: A1, type: "mcq",
+    text: "It is night. We say ...",
+    visual: gbr("moon"),
+    options: ["Good night!", "Good morning!", "Good afternoon!"], answer: 0,
+    explain: "Good night = selamat malam."
+  },
+  {
+    tag: A2, type: "mcq",
+    text: "... the door, please!",
+    visual: gbr("door"),
+    options: ["Close", "Sit", "Write"], answer: 0,
+    explain: "Close the door, please! = Tolong tutup pintunya!"
+  },
+  {
+    tag: A2, type: "mcq",
+    text: "The teacher wants us to stand. She says ...",
+    visual: gbr("stand"),
+    options: ["Stand up, please!", "Sit down, please!", "Open the window, please!"], answer: 0,
+    explain: "Stand up = berdiri."
+  },
+  {
+    tag: A2, type: "mcq",
+    text: "\"Read your book, please!\" artinya ...",
+    visual: gbr("book-open"),
+    options: ["Tolong baca bukumu!", "Tolong tutup bukumu!", "Tolong tulis bukumu!"], answer: 0,
+    explain: "Read = membaca."
+  },
+  {
+    tag: A4, type: "mcq",
+    text: "She is wearing a ...",
+    visual: gbr("girl+hat"),
+    options: ["hat", "belt", "boots"], answer: 0,
+    explain: "She is wearing a hat."
+  },
+  {
+    tag: A4, type: "mcq",
+    text: "He is wearing ...",
+    visual: gbr("boy+boots"),
+    options: ["boots", "flip-flops", "a blouse"], answer: 0,
+    explain: "He is wearing boots."
+  },
+  {
+    tag: A4, type: "mcq",
+    text: "... is wearing sneakers.",
+    visual: gbr("boy+sneakers"),
+    options: ["He", "She", "They"], answer: 0,
+    explain: "Anak laki-laki = he. He is wearing sneakers."
+  },
+  {
+    tag: A5, type: "mcq",
+    text: "The cat is ... the table.",
+    visual: letak("cat", "under", "table"),
+    options: ["under", "on", "in"], answer: 0,
+    explain: "Under = di bawah. The cat is under the table."
+  },
+  {
+    tag: A5, type: "mcq",
+    text: "The soap is ... the basket.",
+    visual: letak("soap", "in", "basket"),
+    options: ["in", "on", "under"], answer: 0,
+    explain: "In = di dalam. The soap is in the basket."
+  },
+  {
+    tag: A5, type: "mcq",
+    text: "We wash our hands in the ...",
+    visual: gbr("sink"),
+    options: ["sink", "bath", "mirror"], answer: 0,
+    explain: "Sink = wastafel."
+  },
+
+  /* ---------- B. Isian: tulis nama dari gambar ---------- */
+  namaBenda(A4, "flipflops", "flip-flops", "sandal jepit", ["flip flops", "flip flop", "flip-flop"]),
+  namaBenda(A4, "belt", "belt", "ikat pinggang"),
+  namaBenda(A4, "boots", "boots", "sepatu bot", ["boot"]),
+  namaBenda(A4, "hat", "hat", "topi"),
+  namaBenda(A4, "cap", "cap", "topi pet"),
+  namaBenda(A4, "sneakers", "sneakers", "sepatu kets", ["sneaker"]),
+  namaBenda(A4, "sweater", "sweater", "sweter"),
+  namaBenda(A4, "handbag", "handbag", "tas tangan", ["hand bag"]),
+  namaBenda(A4, "blouse", "blouse", "blus"),
+  namaBenda(A5, "soap", "soap", "sabun"),
+  namaBenda(A5, "towel", "towel", "handuk"),
+  namaBenda(A5, "mirror", "mirror", "cermin"),
+  namaBenda(A5, "sink", "sink", "wastafel"),
+  namaBenda(A5, "bath", "bath", "bak mandi", ["bathtub", "bath tub"]),
+  namaBenda(A5, "shower", "shower", "pancuran"),
+  namaBenda(A5, "clock", "clock", "jam"),
+  namaBenda(A5, "fan", "fan", "kipas angin"),
+  namaBenda(A5, "table", "table", "meja"),
+  namaBenda(A3, "grandfather", "grandfather", "kakek", ["grandpa"]),
+  namaBenda(A3, "grandmother", "grandmother", "nenek", ["grandma"]),
+  namaBenda(A3, "father", "father", "ayah", ["dad", "daddy"]),
+  namaBenda(A3, "mother", "mother", "ibu", ["mom", "mum", "mommy"]),
+  namaBenda(A2, "door", "door", "pintu"),
+  namaBenda(A2, "window", "window", "jendela"),
+  namaBenda(A2, "board", "board", "papan tulis", ["blackboard", "whiteboard"]),
+  {
+    tag: A1, type: "text",
+    text: "Complete: \"Good ..., Mom!\" (in the morning)",
+    visual: gbr("sunrise"),
+    answers: ["morning"],
+    explain: "Good morning = selamat pagi."
+  },
+  {
+    tag: A1, type: "text",
+    text: "Complete: \"I am seven years ...\"",
+    answers: ["old"],
+    explain: "I am seven years old. = Umur saya tujuh tahun."
+  },
+  {
+    tag: A3, type: "text",
+    text: "Complete: \"They have books. The books are ...\"",
+    visual: gbr("boy+girl", "books"),
+    answers: ["theirs"],
+    explain: "They → theirs. The books are theirs."
+  },
+
+  /* ---------- C. Kalimat ---------- */
+  {
+    tag: A1, type: "essay",
+    text: "Complete your personal information.<br><b>What is your name?</b>",
+    kunci: [["my name is", "my name's", "name is", "i am", "i'm"]],
+    model: "My name is Bilal.",
+    explain: "Jawab dengan My name is ... (nama saya ...)."
+  },
+  {
+    tag: A1, type: "essay",
+    text: "Complete your personal information.<br><b>What is your age?</b>",
+    kunci: [["years old", "year old", "years", "year"]],
+    model: "I am eight years old.",
+    explain: "Jawab dengan I am ... years old (umur saya ... tahun)."
+  },
+  {
+    tag: A1, type: "essay",
+    text: "Complete your personal information.<br><b>How old are you?</b>",
+    kunci: [["years old", "year old", "years", "year"]],
+    model: "I am seven years old.",
+    explain: "Jawab dengan I am ... years old."
+  },
+  {
+    tag: A1, type: "essay",
+    text: "Complete your personal information.<br><b>Where do you live?</b>",
+    kunci: [["i live", "live in", "live at", "live on"]],
+    model: "I live in Jakarta.",
+    explain: "Jawab dengan I live in/at/on ... (saya tinggal di ...)."
+  },
+  kalimatPerintah("close", ["door", "window", "book", "bag", "box", "eyes", "cupboard"], "Close the door, please!"),
+  kalimatPerintah("open", ["door", "window", "book", "bag", "box", "page", "cupboard"], "Open the window, please!"),
+  kalimatPerintah("take", ["book", "bag", "pencil", "towel", "ball", "chair", "box"], "Take the book, please!"),
+  kalimatPerintah("put", ["book", "bag", "pencil", "=on", "=in", "=under"], "Put your bag on the chair, please!"),
+  kalimatPerintah("write", ["name", "book", "board", "word", "sentence"], "Write your name, please!"),
+  kalimatPerintah("look at", ["board", "picture", "book", "me", "teacher"], "Look at the board, please!"),
+  {
+    tag: A4, type: "essay",
+    text: "Describe the picture. Use <b>is wearing</b>.",
+    visual: gbr("boy+sneakers"),
+    kunci: [["he"], ["wearing"], ["sneakers", "sneaker"]],
+    model: "He is wearing sneakers.",
+    explain: "He is wearing sneakers. = Dia (laki-laki) memakai sepatu kets."
+  },
+  {
+    tag: A4, type: "essay",
+    text: "Describe the picture. Use <b>is wearing</b>.",
+    visual: gbr("girl+hat"),
+    kunci: [["she"], ["wearing"], ["hat"]],
+    model: "She is wearing a hat.",
+    explain: "She is wearing a hat. = Dia (perempuan) memakai topi."
+  },
+  {
+    tag: A3, type: "essay",
+    text: "Write a sentence about the picture. Use <b>This is my ...</b>",
+    visual: gbr("grandmother"),
+    kunci: [["my"], ["grandmother", "grandma"]],
+    model: "This is my grandmother.",
+    explain: "Grandmother = nenek. This is my grandmother."
+  },
+  jelaskanLetak("cat", "cat", "under", "table"),
+  jelaskanLetak("books", "book", "on", "table"),
+  jelaskanLetak("soap", "soap", "in", "basket"),
+  jelaskanLetak("ball", "ball", "on", "box"),
+  jelaskanLetak("dog", "dog", "under", "table"),
+  jelaskanLetak("towel", "towel", "in", "basket")
+];
