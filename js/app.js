@@ -1462,11 +1462,20 @@ function openExam(subj) {
    ujian itu; ujian boleh mengganti nama bentuk lewat ujian.nama. */
 const BENTUK = [
   { id: "pg", label: "Pilihan Ganda", types: ["mcq"] },
+  { id: "bunyi", label: "Pilih Kalimat Sesuai Gambar", types: [] },
   { id: "pgk", label: "PG Kompleks", types: ["mcqm"] },
   { id: "jodoh", label: "Menjodohkan", types: ["match"] },
+  { id: "susun", label: "Menyusun Kalimat", types: ["order"] },
   { id: "isian", label: "Isian", types: ["text", "fill"] },
   { id: "essay", label: "Essay", types: ["essay"] }
 ];
+
+/* Soal boleh menyebut bagiannya sendiri lewat q.bentuk (misalnya
+   PG "bunyi" yang pilihannya berbunyi mirip); selain itu bagian
+   ditentukan dari tipe soalnya. */
+function masukBentuk(q, b) {
+  return q.bentuk ? q.bentuk === b.id : b.types.includes(q.type);
+}
 
 function bagianUjian(ujian) {
   const kom = ujian.komposisi || {};
@@ -1476,7 +1485,7 @@ function bagianUjian(ujian) {
 }
 
 function bentukSoal(q) {
-  return bagianUjian(S.subject.ujian).find((b) => b.types.includes(q.type))
+  return bagianUjian(S.subject.ujian).find((b) => masukBentuk(q, b))
     || { id: "lain", label: "Soal" };
 }
 
@@ -1489,7 +1498,7 @@ function pickExam(bank, ujian) {
   BENTUK.forEach((b) => {
     const n = ujian.komposisi[b.id] || 0;
     if (!n) return;
-    const kelompok = bank.filter((q) => b.types.includes(q.type));
+    const kelompok = bank.filter((q) => masukBentuk(q, b));
     pickSession(kelompok, n).forEach((i) => urutan.push(bank.indexOf(kelompok[i])));
   });
   return urutan;

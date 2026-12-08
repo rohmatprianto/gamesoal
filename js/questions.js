@@ -239,12 +239,15 @@ function buildSubjects() {
           id: "inggris-asas1",
           ico: "🏆",
           nm: "Ujian ASAS I",
-          ds: "Bab 1–5: pilih jawaban, tulis nama gambar, dan tulis kalimat",
+          ds: "Bab 1–5: pilih, cocokkan, susun, isi, dan tulis kalimat",
           warna: "asas kuning",   // kartu glossy berwarna kuning
           ujian: {
             soal: 20,
-            komposisi: { pg: 6, isian: 7, essay: 7 },
-            nama: { pg: "Choose the Answer", isian: "Write the Name", essay: "Write the Sentence" }
+            komposisi: { pg: 4, bunyi: 3, jodoh: 2, susun: 3, isian: 4, essay: 4 },
+            nama: {
+              pg: "Choose the Answer", bunyi: "Choose the Right Sentence", jodoh: "Match the Sentences",
+              susun: "Arrange the Sentences", isian: "Fill in the Blanks", essay: "Write the Sentence"
+            }
           },
           bank: SOAL_INGGRIS_ASAS,
           materi: MATERI_INGGRIS_ASAS

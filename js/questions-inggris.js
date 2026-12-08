@@ -1810,10 +1810,11 @@ const MATERI_INGGRIS_ASAS = [
 const A1 = "Greeting & Introduction", A2 = "Classroom Commands", A3 = "Family & Possessive",
   A4 = "Clothes", A5 = "Bathroom & Living Room";
 
+const banyakBenda = ["flipflops", "boots", "sneakers"];
 /* menulis nama benda dari gambar (bagian isian ujian) */
 const namaBenda = (tag, n, kata, arti, lain = []) => ({
   tag, type: "text",
-  text: "Write the name of this picture.",
+  text: banyakBenda.includes(n) ? "Look at the picture. These are ______." : "Look at the picture. This is a ______.",
   visual: gbr(n),
   answers: [kata, ...lain],
   explain: `${kata[0].toUpperCase() + kata.slice(1)} artinya ${arti}.`
@@ -2024,6 +2025,177 @@ const SOAL_INGGRIS_ASAS = [
     answers: ["theirs"],
     explain: "They → theirs. The books are theirs."
   },
+
+  /* ---------- Isian: lengkapi kalimat rumpang ---------- */
+  ...[
+    [A1, "Complete the sentence: \"Where do you ______?\" — \"I live on Green Street.\"", null, ["live"], "Where do you live? = Di mana kamu tinggal?"],
+    [A1, "Complete the sentence: \"My ______ is Bilal.\"", null, ["name"], "My name is Bilal. = Nama saya Bilal."],
+    [A1, "Complete the sentence: \"Good ______!\" (at night)", gbr("moon"), ["night"], "Good night = selamat malam."],
+    [A1, "Complete the sentence: \"How ______ are you?\" — \"I am eight years old.\"", null, ["old"], "How old are you? = Berapa umurmu?"],
+    [A2, "Complete the sentence: \"______ the door, please!\" (tutup)", gbr("door"), ["close", "shut"], "Close the door, please! = Tolong tutup pintunya!"],
+    [A2, "Complete the sentence: \"Sit ______, please!\"", gbr("sit"), ["down"], "Sit down, please! = Silakan duduk!"],
+    [A2, "Complete the sentence: \"Look ______ the board, please!\"", gbr("board"), ["at"], "Look at the board = lihatlah papan tulis."],
+    [A3, "Complete the sentence: \"This is my ______.\"", gbr("grandmother"), ["grandmother", "grandma"], "Grandmother = nenek."],
+    [A3, "Complete the sentence: \"She has a doll. The doll is ______.\"", gbr("girl"), ["hers"], "She → hers."],
+    [A3, "Complete the sentence: \"My father and mother are my ______.\"", gbr("father+mother"), ["parents"], "Parents = orang tua."],
+    [A4, "Complete the sentence: \"She is ______ a hat.\"", gbr("girl+hat"), ["wearing"], "She is wearing a hat. Wear/wearing = memakai."],
+    [A4, "Complete the sentence: \"He is wearing a ______.\"", gbr("boy+cap"), ["cap"], "He is wearing a cap."],
+    [A5, "Complete the sentence: \"The cat is ______ the table.\"", letak("cat", "under", "table"), ["under"], "Under = di bawah."],
+    [A5, "Complete the sentence: \"The ball is ______ the box.\"", letak("ball", "on", "box"), ["on"], "On = di atas."],
+    [A5, "Complete the sentence: \"I take a bath in the ______.\"", gbr("bath+shower+toilet"), ["bathroom"], "Bathroom = kamar mandi."]
+  ].map(([tag, text, visual, answers, explain]) => ({ tag, type: "text", text, visual: visual || undefined, answers, explain })),
+
+  /* ---------- Pilih kalimat sesuai gambar (kata berbunyi mirip) ---------- */
+  ...[
+    [A4, "hat", "This is a hat.", ["This is a cat.", "This is a bat."], "Hat (topi), cat (kucing), dan bat (kelelawar) bunyinya mirip. Gambarnya topi: hat."],
+    [A5, "cat", "This is a cat.", ["This is a hat.", "This is a mat."], "Cat, hat, mat bunyinya mirip. Gambarnya kucing: cat."],
+    [A5, "mat", "This is a mat.", ["This is a cat.", "This is a map."], "Mat (keset), cat, map bunyinya mirip. Gambarnya keset: mat."],
+    [A5, "fan", "Turn on the fan.", ["Turn on the van.", "Turn on the pan."], "Fan (kipas angin), van (mobil van), pan (panci) bunyinya mirip."],
+    [A5, "clock", "Look at the clock.", ["Look at the rock.", "Look at the sock."], "Clock (jam), rock (batu), sock (kaus kaki) bunyinya mirip."],
+    [A4, "cap", "He has a cap.", ["He has a map.", "He has a cup."], "Cap (topi pet), map (peta), cup (cangkir) bunyinya mirip."],
+    [A4, "socks", "He is wearing socks.", ["He is wearing rocks.", "He is wearing clocks."], "Socks, rocks, clocks bunyinya mirip. Yang dipakai di kaki: socks."],
+    [A4, "girl+hat", "She is wearing a hat.", ["She is wearing a cat.", "She is wearing a bat."], "Hat, cat, bat bunyinya mirip. Yang dipakai: hat (topi)."],
+    [A5, "soap", "This is soap.", ["This is a rope.", "This is a robe."], "Soap (sabun), rope (tali), robe (jubah) bunyinya mirip."],
+    [A5, "bath", "I take a bath.", ["I take a bat.", "I take a path."], "Bath (mandi), bat, path (jalan setapak) bunyinya mirip."],
+    [A3, "house", "This is my house.", ["This is my mouse.", "This is my blouse."], "House (rumah), mouse (tikus), blouse (blus) bunyinya mirip."],
+    [A3, "ball", "He kicks the ball.", ["He kicks the wall.", "He kicks the doll."], "Ball (bola), wall (dinding), doll (boneka) bunyinya mirip."],
+    [A2, "door", "Close the door, please!", ["Close the floor, please!", "Close the four, please!"], "Door (pintu), floor (lantai), four (empat) bunyinya mirip."],
+    [A2, "pen", "I write with a pen.", ["I write with a hen.", "I write with ten."], "Pen (pulpen), hen (ayam betina), ten (sepuluh) bunyinya mirip."],
+    [A2, "bag", "Put your bag on the chair.", ["Put your flag on the chair.", "Put your rag on the chair."], "Bag (tas), flag (bendera), rag (kain lap) bunyinya mirip."],
+    [A1, "afternoon", "I see the sun.", ["I see the son.", "I see the bun."], "Sun (matahari) dan son (anak laki-laki) bunyinya sama, bun (roti) mirip. Gambarnya matahari: sun."],
+    [A1, "tree", "I see a tree.", ["I see a bee.", "I see three."], "Tree (pohon), bee (lebah), three (tiga) bunyinya mirip."],
+    [A1, "frog", "This is a frog.", ["This is a dog.", "This is a log."], "Frog (katak), dog (anjing), log (kayu) bunyinya mirip."],
+    [A3, "cook", "My mother is a cook.", ["My mother is a book.", "My mother is a hook."], "Cook (juru masak), book (buku), hook (kait) bunyinya mirip."]
+  ].map(([tag, n, benar, salah, explain]) => ({
+    tag, type: "mcq", bentuk: "bunyi",
+    text: "Choose the sentence that matches the picture.",
+    visual: gbr(n), options: [benar, ...salah], answer: 0, explain
+  })),
+
+  /* ---------- Mencocokkan kalimat ---------- */
+  {
+    tag: A1, type: "match",
+    text: "Match the question with the answer.",
+    pairs: [
+      { a: "What is your name?", b: "My name is Lucy." },
+      { a: "How old are you?", b: "I am seven years old." },
+      { a: "Where do you live?", b: "I live on Green Street." }
+    ],
+    explain: "Nama: My name is ... Umur: I am ... years old. Tempat tinggal: I live on/at/in ..."
+  },
+  {
+    tag: A1, type: "match",
+    text: "Match the greeting with the picture.",
+    pairs: [
+      { a: "Good morning!", b: P("sunrise") },
+      { a: "Good afternoon!", b: P("afternoon") },
+      { a: "Good night!", b: P("moon") }
+    ],
+    explain: "Pagi: good morning, siang: good afternoon, malam: good night."
+  },
+  {
+    tag: A2, type: "match",
+    text: "Match the sentence with its meaning.",
+    pairs: [
+      { a: "Close the door, please!", b: "Tolong tutup pintunya!" },
+      { a: "Open the window, please!", b: "Tolong buka jendelanya!" },
+      { a: "Sit down, please!", b: "Silakan duduk!" }
+    ],
+    explain: "Close = tutup, open = buka, sit down = duduk."
+  },
+  {
+    tag: A2, type: "match",
+    text: "Match the sentence with the picture.",
+    pairs: [
+      { a: "Stand up, please!", b: P("stand") },
+      { a: "Write your name, please!", b: P("write") },
+      { a: "Look at the board, please!", b: P("board") }
+    ],
+    explain: "Stand up = berdiri, write = menulis, look at the board = lihat papan tulis."
+  },
+  {
+    tag: A3, type: "match",
+    text: "Match the sentence with the picture.",
+    pairs: [
+      { a: "This is my grandfather.", b: P("grandfather") },
+      { a: "This is my mother.", b: P("mother") },
+      { a: "These are my grandparents.", b: P("grandfather") + P("grandmother") }
+    ],
+    explain: "Grandfather kakek, mother ibu, grandparents kakek dan nenek."
+  },
+  {
+    tag: A3, type: "match",
+    text: "Match the question with the answer.",
+    pairs: [
+      { a: "Whose ball is that? (my ball)", b: "That ball is mine." },
+      { a: "Whose books are those? (her books)", b: "Those books are hers." },
+      { a: "Whose house is that? (their house)", b: "That house is theirs." }
+    ],
+    explain: "Milikku = mine, milik dia (perempuan) = hers, milik mereka = theirs."
+  },
+  {
+    tag: A4, type: "match",
+    text: "Match the picture with the sentence.",
+    pairs: [
+      { a: P("boy") + P("cap"), b: "He is wearing a cap." },
+      { a: P("girl") + P("hat"), b: "She is wearing a hat." },
+      { a: P("boy") + P("boots"), b: "He is wearing boots." }
+    ],
+    explain: "Perhatikan he/she dan nama pakaiannya."
+  },
+  {
+    tag: A4, type: "match",
+    text: "Match the question with the answer.",
+    pairs: [
+      { a: "Is he wearing a black cap? (tidak)", b: "No, he isn't." },
+      { a: "Are they wearing sweaters? (ya)", b: "Yes, they are." },
+      { a: "Are you wearing boots? (ya)", b: "Yes, I am." }
+    ],
+    explain: "Is he ...? → he is/isn't. Are they ...? → they are/aren't. Are you ...? → I am / I'm not."
+  },
+  {
+    tag: A5, type: "match",
+    text: "Match the question with the answer.",
+    pairs: [
+      { a: "Where is the mirror?", b: "It's on the wall." },
+      { a: "Where is the mat?", b: "It's on the floor." },
+      { a: "Where is the sofa?", b: "It's in the living room." }
+    ],
+    explain: "Cermin di dinding, keset di lantai, sofa di ruang tamu."
+  },
+
+  /* ---------- Menyusun kalimat ---------- */
+  ...[
+    [A1, ["What", "is", "your", "name?"], "Siapa namamu?"],
+    [A1, ["I", "live", "on", "Green", "Street."], "Saya tinggal di Jalan Green."],
+    [A1, ["I", "am", "eight", "years", "old."], "Umur saya delapan tahun."],
+    [A2, ["Close", "the", "door,", "please!"], "Tolong tutup pintunya!"],
+    [A2, ["Open", "your", "books", "to", "page", "12."], "Buka bukumu halaman 12."],
+    [A2, ["Put", "the", "book", "in", "the", "bookcase."], "Letakkan buku di rak buku."],
+    [A3, ["The", "books", "are", "theirs."], "Buku-buku itu milik mereka."],
+    [A3, ["This", "is", "my", "grandfather."], "Ini kakekku."],
+    [A4, ["She", "is", "wearing", "a", "hat."], "Dia (perempuan) memakai topi."],
+    [A4, ["He", "is", "wearing", "sneakers."], "Dia (laki-laki) memakai sepatu kets."],
+    [A5, ["The", "cat", "is", "under", "the", "table."], "Kucing itu di bawah meja."],
+    [A5, ["The", "soap", "is", "on", "the", "sink."], "Sabun itu di atas wastafel."]
+  ].map(([tag, kata, arti]) => ({
+    tag, type: "order",
+    text: "Arrange the words into a good sentence.",
+    note: "Ketuk kata berurutan dari awal kalimat",
+    items: kata, answer: kata,
+    explain: `${kata.join(" ")} = ${arti}`
+  })),
+  ...[
+    [A1, ["Hello! What is your name?", "My name is Lucy.", "How old are you?", "I am seven years old."]],
+    [A2, ["Good morning, students!", "Good morning, Miss Williams!", "Please sit down.", "Thank you, Miss Williams."]],
+    [A5, ["Where is the soap?", "It's on the sink.", "Thank you!"]]
+  ].map(([tag, kalimat]) => ({
+    tag, type: "order",
+    text: "Arrange the sentences into a good dialogue.",
+    note: "Ketuk kalimat berurutan dari awal percakapan",
+    items: kalimat, answer: kalimat,
+    explain: "Urutannya: " + kalimat.join(" → ")
+  })),
 
   /* ---------- C. Kalimat ---------- */
   {
