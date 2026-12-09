@@ -16,7 +16,7 @@ function buildSubjects() {
       id: "grup-matematika",
       ico: "🔢",
       nm: "Matematika",
-      ds: "Bilangan cacah, penjumlahan, pengurangan, perkalian",
+      ds: "Bilangan cacah, penjumlahan, pengurangan, perkalian, pembagian",
       warna: "green",
       sub: [
         {
@@ -46,6 +46,15 @@ function buildSubjects() {
           waktu: { easy: 120, normal: 90, hard: 60 },
           bank: SOAL_MTK3,
           materi: MATERI_MTK3
+        },
+        {
+          id: "matematika4",
+          ico: "➗",
+          nm: "Pembagian",
+          ds: "Membagi sama banyak, cerita pembagian, fakta 2, 5, 10",
+          waktu: { easy: 120, normal: 90, hard: 60 },
+          bank: SOAL_MTK4,
+          materi: MATERI_MTK4
         }
       ]
     },
