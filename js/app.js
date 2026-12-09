@@ -396,7 +396,7 @@ function renderVisual(v) {
   if (v.kind === "bar") {
     const isi = (r) => r.parts.reduce((a, p) => a + p.v, 0);
     const max = v.max || Math.max(...v.rows.map(isi));
-    return `<div class="barmodel">
+    return `<div class="barmodel ${v.rows.some((r) => r.nm) ? "" : "tanpa-nama"}">
       ${v.rows.map((r) => `
         <div class="bar-row">
           ${r.nm ? `<span class="bar-name">${r.nm}</span>` : ""}

@@ -16,7 +16,7 @@ function buildSubjects() {
       id: "grup-matematika",
       ico: "🔢",
       nm: "Matematika",
-      ds: "Bilangan cacah, penjumlahan, pengurangan, perkalian, pembagian",
+      ds: "Bilangan cacah, penjumlahan, pengurangan, perkalian, pembagian, dan Ujian ASAS",
       warna: "green",
       sub: [
         {
@@ -55,6 +55,22 @@ function buildSubjects() {
           waktu: { easy: 120, normal: 90, hard: 60 },
           bank: SOAL_MTK4,
           materi: MATERI_MTK4
+        },
+        {
+          // ujian: 20 soal acak tanpa tingkat dan waktu, nilai maksimal 100,
+          // skema mengikuti lembar latihan: PG, PG kompleks, isian, uraian
+          id: "matematika-asas1",
+          ico: "🏆",
+          nm: "Ujian ASAS I",
+          ds: "8 materi: PG, PG kompleks, isian, dan uraian",
+          warna: "asas kuning",
+          ujian: {
+            soal: 20,
+            komposisi: { pg: 5, pgk: 5, isian: 5, essay: 5 },
+            nama: { pgk: "Pilihan Ganda Kompleks", essay: "Uraian" }
+          },
+          bank: SOAL_MTK_ASAS,
+          materi: MATERI_MTK_ASAS
         }
       ]
     },

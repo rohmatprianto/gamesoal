@@ -349,6 +349,7 @@ body{
   box-shadow:none
 }
 .bar-pad{flex:1;min-width:0}
+.barmodel.tanpa-nama .bar-total{margin-left:0}
 .bar-total{
   margin-left:71px;border-top:2px solid var(--ink-soft);padding-top:3px;
   text-align:center;font-family:var(--font-fun);font-size:16px;color:var(--ink-soft)
