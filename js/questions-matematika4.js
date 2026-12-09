@@ -68,6 +68,7 @@ const SOAL_MTK4 = [
     type: "mcq",
     grid: true,
     text: "<b>12 : 4 = 3</b> dibaca ...",
+    visual: { kind: "groups", wadah: "kantong", ico: "🍬", isi: [3, 3, 3, 3] },
     options: [
       "Dua belas dibagi empat sama dengan tiga",
       "Dua belas dikali empat sama dengan tiga",
@@ -103,8 +104,8 @@ const SOAL_MTK4 = [
     level: "normal",
     type: "mcq",
     grid: true,
-    text: "10 kue dibagikan sama banyak kepada 2 anak. Setiap anak mendapat ... kue.",
-    visual: { kind: "groups", wadah: "piring", ico: "🍪", isi: [5, 5] },
+    text: "10 potong kue dibagikan sama banyak kepada 2 anak. Setiap anak mendapat ... potong kue.",
+    visual: { kind: "groups", wadah: "piring", ico: "🍰", isi: [5, 5] },
     options: ["5", "8", "12", "20"],
     answer: 0,
     explain: "10 : 2 = 5. Setiap anak mendapat 5 kue."
@@ -130,10 +131,11 @@ const SOAL_MTK4 = [
     tag: "Membagi Sama Banyak",
     level: "hard",
     type: "fill",
-    text: "20 permen dibagikan sama banyak kepada 4 anak.<br>Berapa permen yang diterima setiap anak?",
-    layout: [kotak(20), tanda(":"), kotak(4), tanda("="), kotak(5), BARIS, kata("Setiap anak menerima"), kotak(5), kata("permen.")],
-    hint: "Bagikan satu per satu ke 4 anak sampai permennya habis.",
-    explain: "20 : 4 = 5, karena 4 × 5 = 20. Setiap anak menerima 5 permen."
+    text: "20 lolipop dibagikan sama banyak kepada 4 anak.<br>Berapa lolipop yang diterima setiap anak?",
+    visual: { kind: "array", ico: "🍭", rows: 2, cols: 10 },
+    layout: [kotak(20), tanda(":"), kotak(4), tanda("="), kotak(5), BARIS, kata("Setiap anak menerima"), kotak(5), kata("lolipop.")],
+    hint: "Bagikan satu per satu ke 4 anak sampai lolipopnya habis.",
+    explain: "20 : 4 = 5, karena 4 × 5 = 20. Setiap anak menerima 5 lolipop."
   },
 
   /* =========================================================
@@ -175,7 +177,7 @@ const SOAL_MTK4 = [
     level: "normal",
     type: "fill",
     text: "20 wisatawan naik perahu mengelilingi Danau Toba. Setiap perahu dapat menampung 4 wisatawan.<br>Berapa banyak perahu yang diperlukan?",
-    visual: { kind: "groups", wadah: "kantong", ico: "🧑", isi: [4, 4, 4, 4, 4] },
+    visual: { kind: "groups", wadah: "kantong", ico: "🧒", isi: [4, 4, 4, 4, 4] },
     layout: [kotak(20), tanda(":"), kotak(4), tanda("="), kotak(5), BARIS, kata("Ada"), kotak(5), kata("perahu yang diperlukan.")],
     explain: "20 wisatawan, tiap perahu 4 orang: 20 : 4 = 5. Diperlukan 5 perahu."
   },
@@ -206,10 +208,11 @@ const SOAL_MTK4 = [
     tag: "Mengelompokkan Sama Banyak",
     level: "hard",
     type: "fill",
-    text: "Ada 40 krayon. Tiap kotak berisi 10 krayon.<br>Berapa kotak krayon yang diperlukan?",
-    layout: [kotak(40), tanda(":"), kotak(10), tanda("="), kotak(4), BARIS, kata("Ada"), kotak(4), kata("kotak krayon.")],
+    text: "Ada 40 balon. Tiap ikat berisi 10 balon.<br>Berapa ikat balon yang ada?",
+    visual: { kind: "array", ico: "🎈", rows: 4, cols: 10 },
+    layout: [kotak(40), tanda(":"), kotak(10), tanda("="), kotak(4), BARIS, kata("Ada"), kotak(4), kata("ikat balon.")],
     hint: "Hitung loncat 10 sampai 40: 10, 20, 30, 40.",
-    explain: "40 : 10 = 4, karena 10 + 10 + 10 + 10 = 40. Ada 4 kotak krayon."
+    explain: "40 : 10 = 4, karena 10 + 10 + 10 + 10 = 40. Ada 4 ikat balon."
   },
 
   {
@@ -217,7 +220,8 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "mcq",
     grid: true,
-    text: "12 kue dimasukkan ke piring. Tiap piring berisi 3 kue.<br>Berapa piring yang diperlukan?",
+    text: "12 kue mangkuk dimasukkan ke piring. Tiap piring berisi 3 kue.<br>Berapa piring yang diperlukan?",
+    visual: { kind: "array", ico: "🧁", rows: 2, cols: 6 },
     options: ["4", "3", "9", "15"],
     answer: 0,
     explain: "Tiap piring 3 kue: 3, 6, 9, 12. Ada 4 piring, jadi 12 : 3 = 4."
@@ -277,6 +281,7 @@ const SOAL_MTK4 = [
     type: "mcq",
     grid: true,
     text: "Ada 15 buku. Buku itu disusun sama banyak di 3 rak.<br>Kalimat pembagiannya adalah ...",
+    visual: { kind: "groups", wadah: "kotak", ico: "📘", isi: [5, 5, 5] },
     options: ["15 : 3 = 5", "15 − 3 = 12", "15 + 3 = 18", "3 : 15 = 5"],
     answer: 0,
     explain: "15 buku dibagi ke 3 rak: 15 : 3 = 5. Setiap rak berisi 5 buku."
@@ -287,6 +292,7 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "mcq",
     text: "Cerita yang cocok untuk <b>12 : 2 = 6</b> adalah ...",
+    visual: { kind: "groups", wadah: "piring", ico: "🍎", isi: [6, 6] },
     options: [
       "12 apel dibagi sama banyak kepada 2 anak. Setiap anak mendapat 6 apel.",
       "Ada 12 apel, lalu dibeli 2 apel lagi. Sekarang ada 14 apel.",
@@ -302,6 +308,7 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "fill",
     text: "Ibu membeli 3 kotak donat. Setiap kotak berisi 6 donat. Semua donat dibagikan sama banyak kepada 2 anak.<br>Berapa donat yang diterima setiap anak?",
+    visual: { kind: "groups", wadah: "kotak", ico: "🍩", isi: [6, 6, 6] },
     layout: [tanda("3 × 6 ="), kotak(18), BARIS, kotak(18), tanda(": 2 ="), kotak(9), BARIS, kata("Setiap anak menerima"), kotak(9), kata("donat.")],
     hint: "Hitung dulu semua donat, baru dibagi kepada 2 anak.",
     explain: "Semua donat: 3 × 6 = 18. Dibagi 2 anak: 18 : 2 = 9 donat."
@@ -347,6 +354,7 @@ const SOAL_MTK4 = [
     level: "normal",
     type: "fill",
     text: "Bilangan <b>15</b>, <b>5</b>, dan <b>3</b> saling berhubungan.<br>Lengkapilah.",
+    visual: { kind: "groups", wadah: "piring", ico: "🍇", isi: [5, 5, 5] },
     layout: [tanda("3 × 5 ="), kotak(15), BARIS, tanda("5 × 3 ="), kotak(15), BARIS, kotak(15), tanda(": 3 = 5"), BARIS, kotak(15), tanda(": 5 = 3")],
     explain: "3 × 5 = 15 dan 5 × 3 = 15, maka 15 : 3 = 5 dan 15 : 5 = 3."
   },
@@ -356,6 +364,7 @@ const SOAL_MTK4 = [
     level: "normal",
     type: "fill",
     text: "Bilangan <b>16</b>, <b>8</b>, dan <b>2</b> saling berhubungan.<br>Lengkapilah.",
+    visual: { kind: "groups", ico: "🍑", isi: [2, 2, 2, 2, 2, 2, 2, 2] },
     layout: [tanda("8 × 2 ="), kotak(16), BARIS, tanda("16 : 8 ="), kotak(2), BARIS, tanda("16 : 2 ="), kotak(8)],
     explain: "8 × 2 = 16, maka 16 : 8 = 2 dan 16 : 2 = 8."
   },
@@ -380,6 +389,7 @@ const SOAL_MTK4 = [
     type: "mcq",
     grid: true,
     text: "Jika <b>6 × 4 = 24</b>, maka <b>24 : 4</b> = ...",
+    visual: { kind: "groups", wadah: "kantong", ico: "🍫", isi: [4, 4, 4, 4, 4, 4] },
     options: ["6", "4", "20", "28"],
     answer: 0,
     explain: "6 × 4 = 24, maka 24 : 4 = 6."
@@ -391,6 +401,7 @@ const SOAL_MTK4 = [
     type: "mcq",
     grid: true,
     text: "Kalimat pembagian yang berhubungan dengan <b>7 × 3 = 21</b> adalah ...",
+    visual: { kind: "groups", ico: "🍡", isi: [3, 3, 3, 3, 3, 3, 3] },
     options: ["21 : 3 = 7", "21 : 7 = 4", "21 − 3 = 18", "7 : 3 = 21"],
     answer: 0,
     explain: "7 × 3 = 21 berhubungan dengan 21 : 3 = 7 dan 21 : 7 = 3."
@@ -400,7 +411,8 @@ const SOAL_MTK4 = [
     tag: "Perkalian dan Pembagian",
     level: "hard",
     type: "fill",
-    text: "Gunakan perkalian untuk mencari hasil pembagian.",
+    text: "Ada 30 kue cokelat dalam 5 baris. Gunakan perkalian untuk mencari hasil pembagian.",
+    visual: { kind: "array", ico: "🍪", rows: 5, cols: 6 },
     layout: [tanda("5 ×"), kotak(6), tanda("= 30"), BARIS, kata("Jadi,"), tanda("30 : 5 ="), kotak(6)],
     hint: "5 dikali berapa yang hasilnya 30?",
     explain: "5 × 6 = 30, jadi 30 : 5 = 6."
@@ -445,6 +457,7 @@ const SOAL_MTK4 = [
     level: "easy",
     type: "fill",
     text: "Hitung loncat 2.",
+    visual: { kind: "array", ico: "🐸", rows: 1, cols: 10 },
     layout: [tanda("2, 4, 6, 8,"), kotak(10), tanda(","), kotak(12), tanda(", 14, 16,"), kotak(18), tanda(", 20")],
     explain: "Hitung loncat 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20."
   },
@@ -463,7 +476,8 @@ const SOAL_MTK4 = [
     tag: "Fakta Bilangan 2, 5, 10",
     level: "normal",
     type: "fill",
-    text: "Lengkapilah kalimat perkalian berikut.",
+    text: "Satu pasang sepatu ada 2. Lengkapilah kalimat perkalian berikut.",
+    visual: { kind: "groups", ico: "👟", isi: [2, 2, 2, 2, 2, 2, 2] },
     layout: [tanda("7 × 2 ="), kotak(14), BARIS, tanda("9 × 2 ="), kotak(18), BARIS, tanda("10 × 2 ="), kotak(20)],
     explain: "7 × 2 = 14, 9 × 2 = 18, 10 × 2 = 20. Hitung loncat 2 sebanyak 7, 9, dan 10 kali."
   },
@@ -473,6 +487,7 @@ const SOAL_MTK4 = [
     level: "normal",
     type: "fill",
     text: "Hitung loncat 5.",
+    visual: { kind: "groups", ico: "⭐", isi: [5, 5, 5] },
     layout: [tanda("5, 10, 15,"), kotak(20), tanda(","), kotak(25), tanda(", 30,"), kotak(35)],
     explain: "Hitung loncat 5: 5, 10, 15, 20, 25, 30, 35."
   },
@@ -503,6 +518,7 @@ const SOAL_MTK4 = [
     type: "mcq",
     grid: true,
     text: "Satu tangan mempunyai 5 jari.<br>Berapa banyak jari pada 7 tangan?",
+    visual: { kind: "array", ico: "🖐️", rows: 1, cols: 7 },
     options: ["35", "12", "30", "40"],
     answer: 0,
     explain: "7 tangan, tiap tangan 5 jari: 7 × 5 = 35 jari."
@@ -516,7 +532,8 @@ const SOAL_MTK4 = [
     tag: "Soal HOTS",
     level: "hard",
     type: "fill",
-    text: "Ayam berkaki 2. Di kandang terlihat 18 kaki ayam.<br>Ada berapa ekor ayam?",
+    text: "Ayam berkaki 2. Di kandang terlihat 18 jejak kaki ayam.<br>Ada berapa ekor ayam?",
+    visual: { kind: "array", ico: "🐾", rows: 2, cols: 9 },
     layout: [tanda("18 : 2 ="), kotak(9), BARIS, kata("Ada"), kotak(9), kata("ekor ayam.")],
     explain: "Setiap ayam berkaki 2, jadi 18 : 2 = 9 ekor ayam."
   },
@@ -526,7 +543,7 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "mcq",
     grid: true,
-    text: "Kambing berkaki 4. Di kandang ada 24 kaki kambing.<br>Ada berapa ekor kambing?",
+    text: "Kambing 🐐 berkaki 4. Di kandang ada 24 kaki kambing.<br>Ada berapa ekor kambing?",
     options: ["6", "8", "20", "28"],
     answer: 0,
     explain: "24 : 4 = 6, karena 6 × 4 = 24. Ada 6 ekor kambing."
@@ -548,6 +565,7 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "fill",
     text: "Aku sebuah bilangan. Jika aku dikali 2, hasilnya 16.<br>Bilangan berapakah aku?",
+    visual: { kind: "array", ico: "🍉", rows: 2, cols: 8 },
     layout: [kotak(8), tanda("× 2 = 16"), BARIS, kata("Aku adalah"), kotak(8)],
     hint: "16 : 2 = ?",
     explain: "16 : 2 = 8, jadi bilangannya 8. Cek: 8 × 2 = 16."
@@ -558,6 +576,7 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "mcq",
     text: "30 kelereng akan dibagi <b>sama banyak tanpa sisa</b>.<br>Cara mana yang <b>tidak bisa</b>?",
+    visual: { kind: "array", ico: "🔵", rows: 3, cols: 10 },
     options: ["Dibagi kepada 4 anak", "Dibagi kepada 2 anak", "Dibagi kepada 3 anak", "Dibagi kepada 5 anak"],
     answer: 0,
     explain: "30 : 2 = 15, 30 : 3 = 10, 30 : 5 = 6. Tetapi 30 tidak bisa dibagi 4 sama banyak: 4 × 7 = 28 masih sisa 2."
@@ -567,9 +586,10 @@ const SOAL_MTK4 = [
     tag: "Soal HOTS",
     level: "hard",
     type: "fill",
-    text: "Rina punya 12 kue dan Dodi punya 8 kue. Kue mereka digabung, lalu dibagi sama banyak kepada 4 anak.<br>Berapa kue yang diterima setiap anak?",
+    text: "Rina punya 12 roti dan Dodi punya 8 roti. Roti mereka digabung, lalu dibagi sama banyak kepada 4 anak.<br>Berapa roti yang diterima setiap anak?",
+    visual: { kind: "groups", wadah: "piring", ico: "🥐", isi: [12, 8] },
     layout: [tanda("12 + 8 ="), kotak(20), BARIS, kotak(20), tanda(": 4 ="), kotak(5)],
-    explain: "Kue digabung: 12 + 8 = 20. Dibagi 4 anak: 20 : 4 = 5 kue."
+    explain: "Roti digabung: 12 + 8 = 20. Dibagi 4 anak: 20 : 4 = 5 roti."
   },
 
   {
@@ -577,6 +597,7 @@ const SOAL_MTK4 = [
     level: "hard",
     type: "fill",
     text: "Ani punya 20 stiker. Stiker itu dibagi sama banyak kepada 4 teman. Lalu setiap teman memberikan 2 stikernya kepada adiknya.<br>Berapa stiker yang masih dimiliki setiap teman?",
+    visual: { kind: "array", ico: "🌟", rows: 2, cols: 10 },
     layout: [tanda("20 : 4 ="), kotak(5), BARIS, tanda("5 − 2 ="), kotak(3)],
     hint: "Bagi dulu stikernya, baru dikurangi 2.",
     explain: "20 : 4 = 5 stiker per teman. Diberikan 2 kepada adik: 5 − 2 = 3 stiker."

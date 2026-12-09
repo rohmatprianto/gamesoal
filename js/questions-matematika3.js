@@ -205,18 +205,18 @@ const SOAL_MTK3 = [
     tag: "Barisan Sama Banyak",
     level: "easy",
     type: "fill",
-    text: "Perhatikan barisan kancing berikut.",
-    visual: { kind: "array", ico: "🔴", rows: 3, cols: 4 },
-    layout: [kata("Ada"), kotak(3), kata("baris."), BARIS, kata("Tiap baris berisi"), kotak(4), kata("kancing.")],
-    explain: "Ada 3 baris, tiap baris berisi 4 kancing."
+    text: "Perhatikan barisan permen berikut.",
+    visual: { kind: "array", ico: "🍬", rows: 3, cols: 4 },
+    layout: [kata("Ada"), kotak(3), kata("baris."), BARIS, kata("Tiap baris berisi"), kotak(4), kata("permen.")],
+    explain: "Ada 3 baris, tiap baris berisi 4 permen."
   },
 
   {
     tag: "Barisan Sama Banyak",
     level: "normal",
     type: "fill",
-    text: "Ada 3 baris. Tiap baris berisi 4 kancing.<br>Berapa kancing seluruhnya?",
-    visual: { kind: "array", ico: "🔴", rows: 3, cols: 4 },
+    text: "Ada 3 baris. Tiap baris berisi 4 permen.<br>Berapa permen seluruhnya?",
+    visual: { kind: "array", ico: "🍬", rows: 3, cols: 4 },
     layout: [tanda("4 + 4 + 4 ="), kotak(12), BARIS, kotak(3), tanda("×"), kotak(4), tanda("="), kotak(12)],
     explain: "4 + 4 + 4 = 12, sama dengan 3 × 4 = 12."
   },
@@ -225,8 +225,8 @@ const SOAL_MTK3 = [
     tag: "Barisan Sama Banyak",
     level: "normal",
     type: "fill",
-    text: "Ada 4 baris. Tiap baris berisi 3 kancing.",
-    visual: { kind: "array", ico: "🔵", rows: 4, cols: 3 },
+    text: "Ada 4 baris. Tiap baris berisi 3 lolipop.",
+    visual: { kind: "array", ico: "🍭", rows: 4, cols: 3 },
     layout: [tanda("3 + 3 + 3 + 3 ="), kotak(12), BARIS, kotak(4), tanda("×"), kotak(3), tanda("="), kotak(12)],
     explain: "4 baris isi 3: 3 + 3 + 3 + 3 = 12. Jadi 4 × 3 = 12."
   },
@@ -255,8 +255,8 @@ const SOAL_MTK3 = [
     tag: "Barisan Sama Banyak",
     level: "normal",
     type: "fill",
-    text: "Berapa kue seluruhnya?",
-    visual: { kind: "array", ico: "🧁", rows: 3, cols: 4 },
+    text: "Berapa potong kue seluruhnya?",
+    visual: { kind: "array", ico: "🍰", rows: 3, cols: 4 },
     layout: [tanda("4 + 4 + 4 ="), kotak(12), BARIS, kotak(3), tanda("×"), kotak(4), tanda("="), kotak(12)],
     explain: "Ada 3 baris, tiap baris berisi 4 kue. 4 + 4 + 4 = 12, jadi 3 × 4 = 12."
   },
@@ -374,31 +374,31 @@ const SOAL_MTK3 = [
     tag: "Membuat Kelompok",
     level: "normal",
     type: "fill",
-    text: "Buatlah kelompok isi 2 dari stroberi berikut.",
-    visual: { kind: "array", ico: "🍓", rows: 2, cols: 5 },
+    text: "Buatlah kelompok isi 2 dari ceri berikut.",
+    visual: { kind: "array", ico: "🍒", rows: 2, cols: 5 },
     layout: [kotak(5), kata("kelompok isi 2."), BARIS, kotak(5), tanda("×"), kotak(2), tanda("="), kotak(10)],
-    hint: "Lingkari 2 stroberi sekaligus, lalu hitung berapa lingkaran.",
-    explain: "10 stroberi menjadi 5 kelompok isi 2. 5 × 2 = 10."
+    hint: "Lingkari 2 ceri sekaligus, lalu hitung berapa lingkaran.",
+    explain: "10 ceri menjadi 5 kelompok isi 2. 5 × 2 = 10."
   },
 
   {
     tag: "Membuat Kelompok",
     level: "normal",
     type: "fill",
-    text: "Buatlah kelompok isi 4 dari wajah senyum berikut.",
-    visual: { kind: "array", ico: "😊", rows: 3, cols: 4 },
+    text: "Buatlah kelompok isi 4 dari balon berikut.",
+    visual: { kind: "array", ico: "🎈", rows: 3, cols: 4 },
     layout: [kotak(3), kata("kelompok isi 4."), BARIS, kotak(3), tanda("×"), kotak(4), tanda("="), kotak(12)],
-    explain: "12 wajah senyum menjadi 3 kelompok isi 4. 3 × 4 = 12."
+    explain: "12 balon menjadi 3 kelompok isi 4. 3 × 4 = 12."
   },
 
   {
     tag: "Membuat Kelompok",
     level: "normal",
     type: "fill",
-    text: "Buatlah kelompok isi 3 dari wajah senyum berikut.",
-    visual: { kind: "array", ico: "😊", rows: 3, cols: 4 },
+    text: "Buatlah kelompok isi 3 dari bintang berikut.",
+    visual: { kind: "array", ico: "⭐", rows: 3, cols: 4 },
     layout: [kotak(4), kata("kelompok isi 3."), BARIS, kotak(4), tanda("×"), kotak(3), tanda("="), kotak(12)],
-    explain: "12 wajah senyum menjadi 4 kelompok isi 3. 4 × 3 = 12."
+    explain: "12 bintang menjadi 4 kelompok isi 3. 4 × 3 = 12."
   },
 
   {
@@ -416,7 +416,7 @@ const SOAL_MTK3 = [
     level: "hard",
     type: "fill",
     text: "Bu Ani punya 15 kue. Kue ditaruh di piring, tiap piring isi 5.<br>Berapa piring yang diperlukan?",
-    visual: { kind: "array", ico: "🧁", rows: 3, cols: 5 },
+    visual: { kind: "array", ico: "🥮", rows: 3, cols: 5 },
     layout: [kotak(3), kata("piring."), BARIS, kotak(3), tanda("× 5 ="), kotak(15)],
     hint: "Hitung loncat 5 sampai 15. Berapa kali loncat?",
     explain: "5, 10, 15: tiga kali loncat 5. Jadi perlu 3 piring, karena 3 × 5 = 15."
