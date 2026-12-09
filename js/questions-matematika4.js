@@ -7,6 +7,8 @@
        [ ] : [ ] = [ ]
        Ada [ ] kunci dalam setiap ikatan.
    Pembagian ditulis dengan tanda ":" seperti di buku.
+   Pendekatan Singapore Math: benda → gambar → model batang → kalimat
+   matematika, dengan pembagian "berbagi" dan "mengelompokkan".
 
    Penyingkat kata(), tanda(), kotak(), dan BARIS diambil dari
    questions-matematika3.js, jadi berkas itu harus dimuat lebih dulu.
@@ -23,6 +25,7 @@ const MATERI_MTK4 = [
   { ico: "📖", nm: "Cerita Pembagian", ds: "Ceri di piring, roda sepeda, bunga di pot" },
   { ico: "🔄", nm: "Perkalian dan Pembagian", ds: "8 × 3 = 24 berhubungan dengan 24 : 3 = 8" },
   { ico: "✌️", nm: "Fakta Bilangan 2, 5, 10", ds: "Hitung loncat, perkalian dan pembagian 2, 5, 10" },
+  { ico: "📏", nm: "Model Batang Pembagian", ds: "Seluruhnya dibagi menjadi bagian sama panjang" },
   { ico: "🧠", nm: "Soal HOTS", ds: "Kaki ayam, kaki kambing, dan teka-teki pembagian" }
 ];
 
@@ -601,5 +604,85 @@ const SOAL_MTK4 = [
     layout: [tanda("20 : 4 ="), kotak(5), BARIS, tanda("5 − 2 ="), kotak(3)],
     hint: "Bagi dulu stikernya, baru dikurangi 2.",
     explain: "20 : 4 = 5 stiker per teman. Diberikan 2 kepada adik: 5 − 2 = 3 stiker."
+  },
+
+  /* =========================================================
+     MODEL BATANG PEMBAGIAN (Singapore Math) — 7 soal
+     ========================================================= */
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "easy",
+    type: "fill",
+    text: "12 kue dibagi sama banyak kepada 3 anak.<br>Berapa kue yang diterima setiap anak?",
+    visual: { kind: "bar", total: "12", rows: [{ parts: batangSatuan(3, "?", { ghost: true }) }] },
+    layout: [kotak(12), tanda(":"), kotak(3), tanda("="), kotak(4), BARIS, kata("Setiap anak mendapat"), kotak(4), kata("kue.")],
+    hint: "Batang 12 dipotong menjadi 3 bagian sama panjang.",
+    explain: "12 : 3 = 4. Setiap potong batang bernilai 4."
+  },
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "easy",
+    type: "fill",
+    text: "20 apel dimasukkan ke kantong. Tiap kantong berisi 5 apel.<br>Ada berapa kantong?",
+    visual: { kind: "bar", total: "20", rows: [{ parts: batangSatuan(4, "5", { c: "green" }) }] },
+    layout: [kotak(20), tanda(":"), kotak(5), tanda("="), kotak(4), BARIS, kata("Ada"), kotak(4), kata("kantong.")],
+    explain: "Batang 20 dipotong-potong, tiap potong 5. Ada 4 potong, jadi 20 : 5 = 4 kantong."
+  },
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "normal",
+    type: "fill",
+    text: "18 pensil dimasukkan sama banyak ke 2 kotak.<br>Berapa pensil di setiap kotak?",
+    visual: { kind: "bar", total: "18", rows: [{ parts: batangSatuan(2, "?", { ghost: true }) }] },
+    layout: [kotak(18), tanda(":"), kotak(2), tanda("="), kotak(9)],
+    explain: "18 : 2 = 9 pensil di setiap kotak."
+  },
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "normal",
+    type: "mcq",
+    grid: true,
+    text: "Model batang ini cocok untuk kalimat ...",
+    visual: { kind: "bar", total: "30", rows: [{ parts: batangSatuan(5, "?", { ghost: true }) }] },
+    options: ["30 : 5", "30 × 5", "30 − 5", "30 + 5"],
+    answer: 0,
+    explain: "Keseluruhan 30 dibagi menjadi 5 bagian sama panjang: 30 : 5 = 6."
+  },
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "normal",
+    type: "fill",
+    text: "Pita 40 cm dipotong menjadi 4 bagian sama panjang.<br>Berapa cm panjang setiap potong?",
+    visual: { kind: "bar", total: "40 cm", rows: [{ parts: batangSatuan(4, "?", { ghost: true }) }] },
+    layout: [tanda("40 : 4 ="), kotak(10), kata("cm")],
+    explain: "40 : 4 = 10. Setiap potong pita panjangnya 10 cm."
+  },
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "hard",
+    type: "fill",
+    text: "24 buku disusun sama banyak di 4 rak.<br>Lalu 2 buku diambil dari <b>setiap</b> rak.<br>Berapa buku di setiap rak sekarang?",
+    visual: { kind: "bar", total: "24", rows: [{ parts: batangSatuan(4, "?", { ghost: true }) }] },
+    layout: [tanda("24 : 4 ="), kotak(6), BARIS, tanda("6 − 2 ="), kotak(4)],
+    explain: "24 : 4 = 6 buku per rak. Setelah diambil 2: 6 − 2 = 4 buku."
+  },
+
+  {
+    tag: "Model Batang Pembagian",
+    level: "hard",
+    type: "fill",
+    text: "Tali merah panjangnya 15 meter.<br>Tali merah <b>3 kali</b> panjang tali biru.<br>Berapa meter panjang tali biru?",
+    visual: { kind: "bar", max: 3, total: "15 m", rows: [
+      { nm: "Biru", parts: [{ v: 1, label: "?", ghost: true }] },
+      { nm: "Merah", parts: batangSatuan(3, "", { c: "red" }) }] },
+    layout: [tanda("15 : 3 ="), kotak(5), kata("meter")],
+    hint: "Batang merah terdiri dari 3 batang biru.",
+    explain: "15 : 3 = 5. Tali biru panjangnya 5 meter."
   }
 ];

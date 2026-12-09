@@ -17,6 +17,7 @@
    VISUAL yang dipakai:
    - groups : wadah berisi benda (wadah: piring / kotak / kantong)
    - array  : barisan benda, rows baris × cols benda
+   - bar    : model batang Singapore Math (batangSatuan)
    ============================================================ */
 
 const MATERI_MTK3 = [
@@ -26,6 +27,7 @@ const MATERI_MTK3 = [
   { ico: "📖", nm: "Cerita Perkalian", ds: "Kantong mangga, paket baterai, pot bunga" },
   { ico: "⭕", nm: "Membuat Kelompok", ds: "Melingkari benda menjadi kelompok sama banyak" },
   { ico: "🔄", nm: "Sifat Pertukaran", ds: "2 × 4 sama hasilnya dengan 4 × 2" },
+  { ico: "📏", nm: "Model Batang Perkalian", ds: "Satu batang satu kelompok: 4 batang isi 5" },
   { ico: "🧠", nm: "Soal HOTS", ds: "Ayam, kambing, dan teka-teki perkalian" }
 ];
 
@@ -34,6 +36,9 @@ const kata = (v) => ({ t: "word", v });       // kata biasa
 const tanda = (v) => ({ t: "text", v });      // tanda + × =
 const kotak = (ans) => ({ t: "slot", ans, max: String(ans).length });
 const BARIS = { t: "br" };                    // pindah baris
+
+/* model batang Singapore Math: k potong sama panjang berlabel sama */
+const batangSatuan = (k, label, extra = {}) => Array.from({ length: k }, () => ({ v: 1, label, ...extra }));
 
 const SOAL_MTK3 = [
 
@@ -569,5 +574,78 @@ const SOAL_MTK3 = [
     text: "Dodi punya 3 kantong berisi 5 kelereng, dan 2 kantong berisi 4 kelereng.<br>Berapa kelereng seluruhnya?",
     layout: [tanda("3 × 5 ="), kotak(15), BARIS, tanda("2 × 4 ="), kotak(8), BARIS, tanda("15 + 8 ="), kotak(23)],
     explain: "3 × 5 = 15 dan 2 × 4 = 8. Seluruhnya 15 + 8 = 23 kelereng."
+  },
+
+  /* =========================================================
+     MODEL BATANG PERKALIAN (Singapore Math) — 6 soal
+     ========================================================= */
+
+  {
+    tag: "Model Batang Perkalian",
+    level: "easy",
+    type: "fill",
+    text: "Ada 4 kotak pensil. Tiap kotak berisi 5 pensil.<br>Berapa pensil seluruhnya?",
+    visual: { kind: "bar", total: "?", rows: [{ parts: batangSatuan(4, "5") }] },
+    layout: [kotak(4), tanda("×"), kotak(5), tanda("="), kotak(20), BARIS, kata("Ada"), kotak(20), kata("pensil seluruhnya.")],
+    hint: "Satu potong batang = satu kotak berisi 5 pensil.",
+    explain: "Ada 4 potong batang, masing-masing 5. 4 × 5 = 20 pensil."
+  },
+
+  {
+    tag: "Model Batang Perkalian",
+    level: "easy",
+    type: "fill",
+    text: "Model batang ini menunjukkan 3 kelompok isi 6.",
+    visual: { kind: "bar", total: "?", rows: [{ parts: batangSatuan(3, "6") }] },
+    layout: [tanda("3 × 6 ="), kotak(18)],
+    explain: "3 × 6 = 6 + 6 + 6 = 18."
+  },
+
+  {
+    tag: "Model Batang Perkalian",
+    level: "normal",
+    type: "mcq",
+    grid: true,
+    text: "Kalimat perkalian yang sesuai dengan model batang ini adalah ...",
+    visual: { kind: "bar", total: "?", rows: [{ parts: batangSatuan(5, "2") }] },
+    options: ["5 × 2 = 10", "2 × 2 = 4", "5 + 2 = 7", "5 × 5 = 25"],
+    answer: 0,
+    explain: "Ada 5 potong batang, masing-masing bernilai 2. Jadi 5 × 2 = 10."
+  },
+
+  {
+    tag: "Model Batang Perkalian",
+    level: "normal",
+    type: "fill",
+    text: "Ada 6 kantong. Setiap kantong berisi 10 kelereng.<br>Berapa kelereng seluruhnya?",
+    visual: { kind: "bar", total: "?", rows: [{ parts: batangSatuan(6, "10") }] },
+    layout: [kotak(6), tanda("×"), kotak(10), tanda("="), kotak(60), BARIS, kata("Ada"), kotak(60), kata("kelereng seluruhnya.")],
+    explain: "6 × 10 = 60 kelereng."
+  },
+
+  {
+    tag: "Model Batang Perkalian",
+    level: "normal",
+    type: "fill",
+    text: "Pita Ani panjangnya 3 meter.<br>Pita Beni <b>4 kali</b> panjang pita Ani.<br>Berapa meter panjang pita Beni?",
+    visual: { kind: "bar", max: 4, rows: [
+      { nm: "Ani", parts: [{ v: 1, label: "3", c: "orange" }] },
+      { nm: "Beni", parts: batangSatuan(4, "3") }] },
+    layout: [tanda("4 × 3 ="), kotak(12), kata("meter")],
+    hint: "Batang Beni sama dengan 4 batang Ani.",
+    explain: "Pita Beni 4 kali pita Ani: 4 × 3 = 12 meter."
+  },
+
+  {
+    tag: "Model Batang Perkalian",
+    level: "hard",
+    type: "fill",
+    text: "Dodi punya 6 kelereng.<br>Ayah punya <b>3 kali</b> kelereng Dodi.<br>Berapa kelereng mereka <b>berdua</b>?",
+    visual: { kind: "bar", max: 3, rows: [
+      { nm: "Dodi", parts: [{ v: 1, label: "6", c: "orange" }] },
+      { nm: "Ayah", parts: batangSatuan(3, "6") }] },
+    layout: [tanda("3 × 6 ="), kotak(18), BARIS, tanda("18 + 6 ="), kotak(24)],
+    hint: "Hitung dulu kelereng Ayah, lalu gabungkan dengan kelereng Dodi.",
+    explain: "Kelereng Ayah 3 × 6 = 18. Berdua: 18 + 6 = 24 kelereng."
   }
 ];

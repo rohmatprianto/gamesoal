@@ -13,7 +13,8 @@
 
    VISUAL yang dipakai:
    - pvtable : tabel nilai tempat R | P | S
-   - bar     : model batang untuk soal cerita
+   - bar     : model batang untuk soal cerita (Singapore Math)
+   - bond    : ikatan bilangan untuk hitung cepat membuat puluhan
    ============================================================ */
 
 const MATERI_MTK2 = [
@@ -28,6 +29,7 @@ const MATERI_MTK2 = [
   { ico: "0️⃣", nm: "Mengurang dari Ratusan Bulat", ds: "200, 300, 500, dan seterusnya" },
   { ico: "📦", nm: "Cerita: Jumlah dan Sisa", ds: "Menggabungkan dan mengambil sebagian" },
   { ico: "⚖️", nm: "Cerita: Perbandingan", ds: "Lebih banyak dan lebih sedikit" },
+  { ico: "🔗", nm: "Hitung Cepat Ikatan Bilangan", ds: "Pecah bilangan untuk membuat puluhan dan ratusan" },
   { ico: "🧠", nm: "Soal HOTS", ds: "Menebak angka hilang dan menalar mundur" }
 ];
 
@@ -704,5 +706,84 @@ const SOAL_MTK2 = [
     note: "Ketuk mulai dari hasil yang paling kecil",
     hint: "Makin besar yang dikurangkan, makin kecil hasilnya.",
     explain: "Hasilnya 145, 240, dan 320. Urutan terkecil: 500 − 355, lalu 500 − 260, lalu 500 − 180."
+  },
+
+  /* =========================================================
+     HITUNG CEPAT IKATAN BILANGAN (Singapore Math) — 7 soal
+     ========================================================= */
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "easy",
+    type: "mcq",
+    grid: true,
+    text: "Lengkapilah ikatan bilangan 10.",
+    visual: { kind: "bond", whole: "10", parts: ["7", "?"] },
+    options: ["3", "7", "17", "4"],
+    answer: 0,
+    explain: "7 + 3 = 10. Pasangan 10 sangat membantu untuk menghitung cepat."
+  },
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "easy",
+    type: "fill",
+    text: "Hitung <b>38 + 5</b> dengan membuat puluhan.<br>Pecah 5 menjadi 2 dan 3.",
+    visual: { kind: "bond", whole: "5", parts: ["2", "?"] },
+    layout: [{ t: "text", v: "5 = 2 +" }, { t: "slot", ans: 3, max: 1 }, { t: "br" }, { t: "text", v: "38 + 2 =" }, { t: "slot", ans: 40, max: 2 }, { t: "br" }, { t: "text", v: "40 + 3 =" }, { t: "slot", ans: 43, max: 2 }],
+    explain: "38 + 2 = 40 (puluhan penuh), lalu 40 + 3 = 43."
+  },
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "easy",
+    type: "fill",
+    text: "Hitung <b>47 + 6</b> dengan membuat puluhan.",
+    visual: { kind: "bond", whole: "6", parts: ["3", "?"] },
+    layout: [{ t: "text", v: "6 = 3 +" }, { t: "slot", ans: 3, max: 1 }, { t: "br" }, { t: "text", v: "47 + 3 =" }, { t: "slot", ans: 50, max: 2 }, { t: "br" }, { t: "text", v: "50 + 3 =" }, { t: "slot", ans: 53, max: 2 }],
+    hint: "47 perlu 3 lagi supaya menjadi 50.",
+    explain: "47 + 3 = 50, lalu 50 + 3 = 53."
+  },
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "normal",
+    type: "fill",
+    text: "Hitung <b>52 − 7</b>.<br>Pecah 7 menjadi 2 dan 5.",
+    visual: { kind: "bond", whole: "7", parts: ["2", "?"] },
+    layout: [{ t: "text", v: "7 = 2 +" }, { t: "slot", ans: 5, max: 1 }, { t: "br" }, { t: "text", v: "52 − 2 =" }, { t: "slot", ans: 50, max: 2 }, { t: "br" }, { t: "text", v: "50 − 5 =" }, { t: "slot", ans: 45, max: 2 }],
+    explain: "Kurangi dulu sampai puluhan: 52 − 2 = 50, lalu 50 − 5 = 45."
+  },
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "normal",
+    type: "fill",
+    text: "Hitung <b>64 − 9</b>.<br>Pecah 64 menjadi 54 dan 10.",
+    visual: { kind: "bond", whole: "64", parts: ["54", "10"] },
+    layout: [{ t: "text", v: "10 − 9 =" }, { t: "slot", ans: 1, max: 1 }, { t: "br" }, { t: "text", v: "54 + 1 =" }, { t: "slot", ans: 55, max: 2 }],
+    hint: "Ambil 9 dari 10, lalu sisanya digabung dengan 54.",
+    explain: "10 − 9 = 1, lalu 54 + 1 = 55. Jadi 64 − 9 = 55."
+  },
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "normal",
+    type: "fill",
+    text: "Hitung <b>198 + 45</b> dengan membuat ratusan.",
+    visual: { kind: "bond", whole: "45", parts: ["2", "?"] },
+    layout: [{ t: "text", v: "45 = 2 +" }, { t: "slot", ans: 43, max: 2 }, { t: "br" }, { t: "text", v: "198 + 2 =" }, { t: "slot", ans: 200, max: 3 }, { t: "br" }, { t: "text", v: "200 + 43 =" }, { t: "slot", ans: 243, max: 3 }],
+    explain: "198 + 2 = 200, lalu 200 + 43 = 243."
+  },
+
+  {
+    tag: "Hitung Cepat Ikatan Bilangan",
+    level: "hard",
+    type: "fill",
+    text: "Hitung <b>296 + 137</b> dengan membuat ratusan.",
+    visual: { kind: "bond", whole: "137", parts: ["4", "?"] },
+    layout: [{ t: "text", v: "137 = 4 +" }, { t: "slot", ans: 133, max: 3 }, { t: "br" }, { t: "text", v: "296 + 4 =" }, { t: "slot", ans: 300, max: 3 }, { t: "br" }, { t: "text", v: "300 + 133 =" }, { t: "slot", ans: 433, max: 3 }],
+    hint: "296 perlu 4 lagi supaya menjadi 300.",
+    explain: "296 + 4 = 300, lalu 300 + 133 = 433."
   }
 ];

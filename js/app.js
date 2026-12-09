@@ -411,6 +411,21 @@ function renderVisual(v) {
     </div>`;
   }
 
+  /* Ikatan bilangan (number bond) ala Singapore Math: lingkaran
+     keseluruhan di atas, bagian-bagiannya di bawah. "?" digambar
+     putus-putus sebagai bagian yang dicari. */
+  if (v.kind === "bond") {
+    const n = v.parts.length;
+    const bulat = (x, cls = "") => `<span class="bond-c ${cls} ${String(x) === "?" ? "ghost" : ""}">${x}</span>`;
+    const garis = v.parts.map((_, i) =>
+      `<line x1="50" y1="0" x2="${((i + 0.5) * 100) / n}" y2="30" />`).join("");
+    return `<div class="bond"><div class="bond-in" style="width:min(100%,${n * 90}px)">
+      ${bulat(v.whole, "whole")}
+      <svg class="bond-lines" viewBox="0 0 100 30" preserveAspectRatio="none">${garis}</svg>
+      <div class="bond-parts" style="grid-template-columns:repeat(${n},1fr)">${v.parts.map((p) => `<div>${bulat(p)}</div>`).join("")}</div>
+    </div></div>`;
+  }
+
   if (v.kind === "chart") {
     const max = Math.max(...v.bars.map((b) => b.v));
     const warna = ["#1cb0f6", "#58cc02", "#ffc800", "#ce82ff", "#ff9600", "#ff4b4b"];

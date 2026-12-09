@@ -336,7 +336,8 @@ function buildSubjects() {
 /* ============================================================
    BANK SOAL — MATEMATIKA, Kelas 2 SD
    Unit 1 "Bilangan Cacah sampai dengan 1.000". 42 soal,
-   9 materi yang masing-masing berisi minimal 4 soal.
+   10 materi yang masing-masing berisi minimal 4 soal.
+   Pendekatan Singapore Math: benda → gambar → bilangan, ikatan bilangan.
 
    Setiap soal menuliskan tingkatnya sendiri lewat "level":
    - easy   : membaca dan mengingat nilai satu bilangan
@@ -365,6 +366,7 @@ const MATERI = [
   { ico: "⚖️", nm: "Membandingkan", ds: "Lebih besar, lebih kecil, tanda > dan <" },
   { ico: "📊", nm: "Mengurutkan", ds: "Urut dari terbesar atau terkecil" },
   { ico: "🔢", nm: "Pola Bilangan", ds: "1, 10, dan 100 lebihnya atau kurangnya" },
+  { ico: "🔗", nm: "Ikatan Bilangan", ds: "Bagian dan keseluruhan: 345 = 300 + 40 + 5" },
   { ico: "🧠", nm: "Soal HOTS", ds: "Menyusun bilangan dan menebak teka-teki" }
 ];
 
@@ -886,5 +888,73 @@ const QUESTIONS = [
     layout: [{ t: "slot", ans: 505, max: 3 }],
     hint: "9 puluhan ditambah 1 puluhan menjadi 1 ratusan penuh.",
     explain: "495 + 10 = 505. Puluhannya penuh, jadi ratusannya bertambah satu menjadi 5."
+  },
+
+  /* =========================================================
+     IKATAN BILANGAN (Singapore Math: bagian–keseluruhan) — 6 soal
+     ========================================================= */
+
+  {
+    tag: "Ikatan Bilangan",
+    level: "easy",
+    type: "fill",
+    text: "Lengkapilah ikatan bilangan berikut.",
+    visual: { kind: "bond", whole: "352", parts: ["300", "50", "?"] },
+    layout: [{ t: "text", v: "352 = 300 + 50 +" }, { t: "slot", ans: 2, max: 1 }],
+    hint: "Lingkaran atas adalah keseluruhan, lingkaran bawah adalah bagian-bagiannya.",
+    explain: "352 = 300 + 50 + 2. Bagian yang hilang adalah 2 satuan."
+  },
+
+  {
+    tag: "Ikatan Bilangan",
+    level: "easy",
+    type: "fill",
+    text: "Berapa bilangan keseluruhannya?",
+    visual: { kind: "bond", whole: "?", parts: ["400", "20", "7"] },
+    layout: [{ t: "text", v: "400 + 20 + 7 =" }, { t: "slot", ans: 427, max: 3 }],
+    explain: "Bagian-bagiannya digabung: 400 + 20 + 7 = 427."
+  },
+
+  {
+    tag: "Ikatan Bilangan",
+    level: "normal",
+    type: "mcq",
+    grid: true,
+    text: "Bilangan yang tepat untuk lingkaran kosong adalah ...",
+    visual: { kind: "bond", whole: "725", parts: ["700", "?", "5"] },
+    options: ["20", "2", "200", "25"],
+    answer: 0,
+    explain: "725 = 700 + 20 + 5. Angka 2 ada di tempat puluhan, jadi nilainya 20."
+  },
+
+  {
+    tag: "Ikatan Bilangan",
+    level: "normal",
+    type: "fill",
+    text: "Bilangan bisa dipecah dengan cara lain.<br>Lengkapilah.",
+    visual: { kind: "bond", whole: "234", parts: ["?", "34"] },
+    layout: [{ t: "text", v: "234 =" }, { t: "slot", ans: 200, max: 3 }, { t: "text", v: "+ 34" }],
+    explain: "234 = 200 + 34. Bagian 34 berisi 3 puluhan dan 4 satuan."
+  },
+
+  {
+    tag: "Ikatan Bilangan",
+    level: "normal",
+    type: "fill",
+    text: "Lengkapilah ikatan bilangan berikut.",
+    visual: { kind: "bond", whole: "540", parts: ["500", "?"] },
+    layout: [{ t: "text", v: "540 = 500 +" }, { t: "slot", ans: 40, max: 2 }],
+    explain: "540 = 500 + 40."
+  },
+
+  {
+    tag: "Ikatan Bilangan",
+    level: "hard",
+    type: "fill",
+    text: "Bilangan 500 dipecah menjadi dua bagian. Satu bagian 180.<br>Berapa bagian yang lain?",
+    visual: { kind: "bond", whole: "500", parts: ["?", "180"] },
+    layout: [{ t: "text", v: "500 − 180 =" }, { t: "slot", ans: 320, max: 3 }],
+    hint: "Bagian yang dicari = keseluruhan − bagian yang diketahui.",
+    explain: "500 − 180 = 320. Cek: 320 + 180 = 500."
   }
 ];
